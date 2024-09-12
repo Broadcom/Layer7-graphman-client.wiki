@@ -22,10 +22,11 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
   - `export GRAPHMAN_HOME=/path/to/layer7-graphman-home`
 
 > [!NOTE] 
-> As the module is installed globally, graphman client can be executed from any directory workspace. And, no extension is needed to refer it.
+> - As the module is installed globally, graphman client can be executed from any directory workspace. 
+> - And, no extension is needed to refer it.
+> - Please refer the [Previous Releases'](docs/previous-releases.md) page for installing the older clients
 
-> [!NOTE]
-> Please refer the [Previous Releases'](docs/previous-releases.md) page for installing the older clients
+Here, you may skip to the [Configure Home directory](#configure-home-directory) section
 
 ## Update the graphman client from registry
 - installed client (from Broadcom's registry) can be updated to the latest available.
@@ -43,7 +44,8 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
   - `npm uninstall @layer7/graphman`
 - remove the client's home directory path from the PATH environment variable
 - delete the client's home directory itself
-  
+
+## Configure Home directory
 Then, you may configure one or more gateway profiles (under _gateways_ section) to interact with by editing the _**graphman.configuration**_ file. 
 Choose one of the gateway profile as part of _--gateway_ parameter while working with CLI. When this parameter is omitted, it will be defaulted to the **_default_** gateway profile.
 ```
@@ -75,17 +77,17 @@ Choose one of the gateway profile as part of _--gateway_ parameter while working
 > In order to protect the gateways from the accidental mutations, by default, mutation based queries are disallowed. You must enable them by setting the _allowMutations_ field of the gateway profile to _true_.
 > It is recommended to set this value to false in the profile, and override it from the CLI arguments (`--gateways.<profile>.allowMutations`).
 > 
-You are now ready to start using Graphman. 
 
-To bundle the entire configuration of the gateway, run the
-following command:
+Now, you are ready to start using Graphman. 
+
+To bundle the entire configuration of the gateway, run the following command:
 ```
-graphman.sh export --gateway <source-gateway> --using all --output source-bundle.json
+graphman export --gateway <source-gateway> --using all --output source-bundle.json
 ```
 
 You can apply this configuration bundle as-is to the target gateway.
 ```
-graphman.sh import --gateway <target-gateway> --input source-bundle.json
+graphman import --gateway <target-gateway> --input source-bundle.json
 ```
 
 Congratulations, you just packaged all the configuration from the source gateway, and applied it to the
@@ -96,12 +98,12 @@ target gateway.
  
 You can get more information about every operation by specifying the _--help_ parameter.
 ```
-graphman.sh <operation> --help
+graphman <operation> --help
 ```
 
-To know about client itself, now use the _**version**_ operation
+To know more about client itself, use the _**version**_ operation
 ```
-graphman.sh version
+graphman version
 ```
 
 > [!WARNING]
@@ -109,12 +111,10 @@ graphman.sh version
 > As GraphQL schema is subjected to the frequent modifications, new or modified queries may not be compatible with the older gateways. 
 > 
 
-> Supported schema(s) (i.e., version of the Layer7 API Gateway)
+Supported schema(s) (i.e., version of the Layer7 API Gateway)
 - v11.1.1 (default)
 - v11.1.00
 - v11.0.00-CR03
 
-> Switch to the one of the above supported schemas using CLI argument (`--options.schema <schema>`) 
-
-> Use the older clients (https://github.com/Layer7-Community/graphman-client/releases) to work with the earlier schemas.
+You can switch to the one of the above supported schemas either by specifying in the graphman.configuration file or using CLI argument (`--options.schema <schema>`) 
 
