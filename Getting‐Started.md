@@ -1,7 +1,3 @@
-# Getting Started
-
-## Index
-* [Prerequisites](#prerequisites)
 
 ## Prerequisites
 To get started with the command line interface, you need to have [node.js](https://nodejs.org/en/about) installed on your system. You can
