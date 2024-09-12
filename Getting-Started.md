@@ -26,7 +26,7 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > - And, no extension is needed to refer it.
 > - Please refer the [Previous Releases'](docs/previous-releases.md) page for installing the older clients
 
-Here, you may skip to the [Configure Home directory](#configure-home-directory) section
+Here, you may skip to the [Configure Home directory](#configure-home-directory) section.
 
 ## Update the client from registry
 - installed client (from Broadcom's registry) can be updated to the latest available.
@@ -51,8 +51,7 @@ Run the following command to quickly setup the home directory for use
 graphman config --init-home /path/to/layer7-graphman-home
 ```
 
-And, set the GRAPHMAN_HOME environment variable to your home directory if not done already.
-
+And, set the **GRAPHMAN_HOME** environment variable to your home directory if not done already.
 
 The **graphman.configuration** file from the home directory can be used to configure the client for effective use. 
 You may add one or more gateway profiles (under _gateways_ section) to it and refer them by name using _--gateway_ parameter at CLI. When this parameter is omitted, it will be defaulted to the **_default_** gateway profile.
@@ -87,7 +86,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 > It is recommended to set this value to false in the profile, and override it from the CLI arguments (`--gateways.<profile>.allowMutations`).
 > 
 
-Now, you are ready to start using Graphman. 
+## Now, you are ready to start using it. 
 
 To bundle the entire configuration of the gateway, run the following command:
 ```
@@ -99,20 +98,11 @@ You can apply this configuration bundle as-is to the target gateway.
 graphman import --gateway <target-gateway> --input source-bundle.json
 ```
 
-Congratulations, you just packaged all the configuration from the source gateway, and applied it to the
-target gateway.
+Congratulations, you just packaged all the configuration from the source gateway, and applied it to the target gateway.
 
-> [!TIP]
-> Running GRAPHMAN with no arguments lists the supported operations and shows how to get started. 
- 
-You can get more information about every operation by specifying the _--help_ parameter.
+Run it with no arguments will reveal the supported operations. You can get more information about every operation by specifying the _--help_ parameter.
 ```
 graphman <operation> --help
-```
-
-To know more about client itself, use the _**version**_ operation
-```
-graphman version
 ```
 
 > [!WARNING]
