@@ -14,7 +14,7 @@ bundled for your domain-specific use case. To help dive into that layer, power u
 provided Postman collection which provides samples for all the queries and mutations supported by Graphman.
 
 ## Index
-* [Getting Started](./Getting-Started)
+* [Getting Started](./wiki/Getting-Started)
 
 ## Compatibility Matrix
 The following table describes the compatibility of the Graphman client with the targeting Layer7 API Gateways.
