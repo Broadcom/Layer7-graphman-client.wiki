@@ -11,7 +11,7 @@ Minimum version that is expected to work with is 16.+.
 
 Finally, make sure the gateway that you want to talk to is ready with Graphman internal service published.
 
-## Install the graphman client from registry
+## Install the client from registry
 - install the client directly from the Broadcom's npm registry
   - `npm install @layer7/graphman --global --registry https://packages.broadcom.com/artifactory/api/npm/layer7-npm`
 - in case if you want to install the particular version of client, specify release version.
@@ -28,7 +28,7 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 
 Here, you may skip to the [Configure Home directory](#configure-home-directory) section
 
-## Update the graphman client from registry
+## Update the client from registry
 - installed client (from Broadcom's registry) can be updated to the latest available.
   - `npm update @layer7/graphman --global --registry https://packages.broadcom.com/artifactory/api/npm/layer7-npm`
 - verify the update by running the version command
@@ -37,7 +37,7 @@ Here, you may skip to the [Configure Home directory](#configure-home-directory) 
 > [!NOTE]
 > npm-update is not applicable if the existing client was not installed from the registry. You must uninstall it and continue installing it from registry.
 
-## Uninstall the graphman client
+## Uninstall the client
 - starting from 1.3.* releases, client should be uninstalled using npm.
   - `npm uninstall @layer7/graphman --global`
 - in particular to the 1.3.00 release, cd to the home directory and run the npm-uninstall command.
@@ -45,9 +45,18 @@ Here, you may skip to the [Configure Home directory](#configure-home-directory) 
 - remove the client's home directory path from the PATH environment variable
 - delete the client's home directory itself
 
-## Configure Home directory
-Then, you may configure one or more gateway profiles (under _gateways_ section) to interact with by editing the _**graphman.configuration**_ file. 
-Choose one of the gateway profile as part of _--gateway_ parameter while working with CLI. When this parameter is omitted, it will be defaulted to the **_default_** gateway profile.
+## Configure home directory
+Run the following command to quickly setup the home directory for use
+```
+graphman config --init-home /path/to/layer7-graphman-home
+```
+
+And, set the GRAPHMAN_HOME environment variable to your home directory if not done already.
+
+
+The **graphman.configuration** file from the home directory can be used to configure the client for effective use. 
+You may add one or more gateway profiles (under _gateways_ section) to it and refer them by name using _--gateway_ parameter at CLI. When this parameter is omitted, it will be defaulted to the **_default_** gateway profile.
+
 ```
 {
     "gateways": {
