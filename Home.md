@@ -15,6 +15,7 @@ provided Postman collection which provides samples for all the queries and mutat
 
 ## Index
 * [Getting Started](./Getting-Started)
+* [Using Graphman in Postman](./Using-Graphman-In-Postman)
 
 ## Compatibility Matrix
 The following table describes the compatibility of the Graphman client with the targeting Layer7 API Gateways.
