@@ -24,7 +24,7 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > [!NOTE] 
 > - As the module is installed globally, graphman client can be executed from any directory workspace. 
 > - And, no extension is needed to refer it.
-> - Please refer the [Previous Releases'](docs/previous-releases.md) page for installing the older clients
+> - Please refer the [Previous Releases](./Previous-Releases) page for installing the older clients
 
 Here, you may skip to the [Configure Home directory](#configure-home-directory) section.
 
