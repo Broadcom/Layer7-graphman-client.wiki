@@ -15,7 +15,11 @@ provided Postman collection which provides samples for all the queries and mutat
 
 ## Index
 * [Getting Started](./Getting-Started)
+* [Graphman Configuration Bundles](./Graphman-Configuration-Bundles)
+* [Global Options](./Global-Options)
 * [Extensions](./Extensions)
+* [Dealing with Secrets](./Dealing-with-secrets-in-the-gateway-configuration)
+* [Policy as Code](./Policy-as-Code)
 * [Deprecated Entity Types](./Deprecated-Entity-Types)
 * [Using Graphman in Postman](./Using-Graphman-In-Postman)
 
