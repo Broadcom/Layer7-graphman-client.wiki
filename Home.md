@@ -23,6 +23,7 @@ provided Postman collection which provides samples for all the queries and mutat
 * [Policy as Code](./Policy-as-Code)
 * [Deprecated Entity Types](./Deprecated-Entity-Types)
 * [Using Graphman in Postman](./Using-Graphman-In-Postman)
+* [Troubleshooting](./Troubleshooting)
 
 ## Compatibility Matrix
 The following table describes the compatibility of the Graphman client with the targeting Layer7 API Gateways.
