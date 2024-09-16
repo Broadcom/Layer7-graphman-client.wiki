@@ -3,7 +3,7 @@ Most likely, you might have installed the older client (<=1.3.1) that requires e
 
 We've been working on fixing this sync problem. Till then, please specify the latest available release explicitly to install the client. 
 
-**Example: **
+**Example:**
 
 `npm install @layer7/graphman@1.3.8 --global --registry https://packages.broadcom.com/artifactory/api/npm/layer7-npm`
 
