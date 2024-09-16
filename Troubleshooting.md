@@ -1,7 +1,7 @@
 ## 'graphman' is not recognized as an internal or external command
-Most likely, you might have installed the older client (<=1.3.1) that requires external CLI wrapper for use. Usually, npm-install from registry should install the latest available release. 
+Most likely, you might have installed the older client (<=1.3.1) that requires external CLI wrapper for use. Or, client is not installed globally (i.e., --global). 
 
-We've been working on fixing this sync problem. Till then, please specify the latest available release explicitly to install the client. 
+Usually, npm-install from registry should install the latest available release. We've been working on fixing this sync problem. Till then, please specify the latest available release explicitly to install the client. 
 
 **Example:**
 
