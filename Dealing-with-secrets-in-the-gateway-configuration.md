@@ -1,11 +1,11 @@
 Of all the entity types, two of them contain sensitive information which is never in clear:
 - Keys (Keystore entries used for example by listeners)
 - Secrets (Secure Passwords and SSH keys)
+- Sensitive fields of other entities
 
 A encryption passphrase provided by the graphman requester is used to encrypt and decrypt these secrets. This
-encryption passphrase is set with HTTP header name `l7-passphrase`. If missing, graphman will use its local master
-passphrase to encrypt/decrypt these secrets. When using the utils .sh scripts provided, the encryption passphrase
-is read from the local target.properties.
+encryption passphrase is set with HTTP header name `x-l7-passphrase`. If missing, graphman will use its cluster
+passphrase to encrypt/decrypt these secrets. 
 
 For a bundle to be importable on target, provide the same encryption passphrase when applying the bundle as was used
 during the creation of the bundle.
