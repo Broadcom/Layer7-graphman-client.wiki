@@ -32,5 +32,5 @@ The following table describes the compatibility of the Graphman client with the 
 |-----------------|----------------------------------|
 | v1.3.*          | v11.1.1, v11.1.00, v11.0.00-CR03 |
 | v1.2.*          | v11.1.00                         |
-| v1.1            | v10.1 CR04, v11.0 CR02           |
-| v1.0.*          | v10.1 CR03, v11.0 CR01           |
+| v1.1            | v10.1-CR04, v11.0-CR02           |
+| v1.0.*          | v10.1-CR03, v11.0-CR01           |
