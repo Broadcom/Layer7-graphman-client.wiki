@@ -33,4 +33,46 @@ For example:
 
 > [!NOTE]
 > When the extensions are customized and configured to load from the home directory, their third-party packages might not get loaded.     
-This can be resolved by installing them local to the home directory (i.e., repeat npm-install for the third-party packages without --global option).
+This can be resolved by linking them to the home directory using the below **npm-link** command.
+
+```
+;change the current directory to GRAPHMAN_HOME
+npm link <third-party-library-name>
+```
+
+> Let's see how we can use post-export extension to exclude unnecessary dependencies
+Assuming that the graphman is configured with home directory so that extensions are pulled into it with the default code. FYI, refer to https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
+
+Edit the $GRAPHMAN_HOME/modules/graphman-extension-post-export.js file like below
+```
+/*
+ * Copyright ©  2024. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
+ */
+
+module.exports = {
+    /**
+     * Extension to process gateway exported configuration.
+     * @param input exported bundle
+     * @param context partial execution context
+     * @param context.options CLI options
+     */
+    apply: function (input, context) {
+        if (context.options.excludeOTK) {
+            input.policies = input.policies.filter(item => !item.folderPath || !item.folderPath.startsWith("/OTK"));
+            input.encassConfigs = input.encassConfigs.filter(item => !item.name.startsWith("OTK "));
+            input.serverModuleFiles = input.serverModuleFiles.filter(item => !item.name.startsWith("OTK "));
+            input.clusterProperties = input.clusterProperties.filter(item => !item.name.startsWith("otk."));
+        }
+        
+        return input;
+    }
+}
+
+```
+
+Now, run the export command with --options.excludeOTK option
+
+``
+; use --options.excludeOTK CLI option to activate the modified post-export extension logic
+graphman export --service:full --variables.resolutionPath /some-service --options.excludeOTK
+```
