@@ -40,10 +40,13 @@ This can be resolved by linking them to the home directory using the below **npm
 npm link <third-party-library-name>
 ```
 
-> Let's see how we can use post-export extension to exclude unnecessary dependencies
+
+## How to avoid exporting unnecessary dependencies
+
 Assuming that the graphman is configured with home directory so that extensions are pulled into it with the default code. FYI, refer to https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
 
-Edit the $GRAPHMAN_HOME/modules/graphman-extension-post-export.js file like below
+Edit the _$GRAPHMAN_HOME/**modules/graphman-extension-post-export.js**_ file and replace the existing code with the below one.
+
 ```
 /*
  * Copyright ©  2024. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
