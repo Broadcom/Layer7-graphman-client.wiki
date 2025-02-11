@@ -73,9 +73,8 @@ module.exports = {
 
 ```
 
-Now, run the export command with --options.excludeOTK option
+Now, run the **export **command with **_--options.excludeOTK_** option
 
-``
-; use --options.excludeOTK CLI option to activate the modified post-export extension logic
+```
 graphman export --service:full --variables.resolutionPath /some-service --options.excludeOTK
 ```
