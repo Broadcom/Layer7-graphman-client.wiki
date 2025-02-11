@@ -61,10 +61,10 @@ module.exports = {
      */
     apply: function (input, context) {
         if (context.options.excludeOTK) {
-            input.policies = input.policies.filter(item => !item.folderPath || !item.folderPath.startsWith("/OTK"));
-            input.encassConfigs = input.encassConfigs.filter(item => !item.name.startsWith("OTK "));
-            input.serverModuleFiles = input.serverModuleFiles.filter(item => !item.name.startsWith("OTK "));
-            input.clusterProperties = input.clusterProperties.filter(item => !item.name.startsWith("otk."));
+            if (input.policies) input.policies = input.policies.filter(item => !item.folderPath || !item.folderPath.startsWith("/OTK"));
+            if (input.encassConfigs) input.encassConfigs = input.encassConfigs.filter(item => !item.name.startsWith("OTK "));
+            if (input.serverModuleFiles) input.serverModuleFiles = input.serverModuleFiles.filter(item => !item.name.startsWith("OTK "));
+            if (input.clusterProperties) input.clusterProperties = input.clusterProperties.filter(item => !item.name.startsWith("otk."));
         }
         
         return input;
