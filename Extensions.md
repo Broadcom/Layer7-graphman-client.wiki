@@ -32,13 +32,14 @@ For example:
   - `npm install ajv --global`
 
 > [!NOTE]
-> When the extensions are customized and configured to load from the home directory, their third-party packages might not get loaded.     
-This can be resolved by linking them to the home directory using the below **npm-link** command.
-
-```
-;change the current directory to GRAPHMAN_HOME
-npm link <third-party-library-name>
-```
+> When the extensions are customized and configured to load from the home directory, their third-party packages might not get loaded. Because of which, the below warning can be observed.
+>> _[warn] failed to load the multiline-text-diff extension, cause=MODULE_NOT_FOUND, falling back to the default_
+>
+> This can be resolved by linking the required third-party packages to the home directory using the below **npm-link** command.
+> ```
+> ;change the current directory to GRAPHMAN_HOME
+> npm link <third-party-library-name>
+> ```
 
 
 ## How to avoid exporting unnecessary dependencies
