@@ -46,7 +46,7 @@ For example:
 > ```
 
 
-## How to avoid exporting unnecessary dependencies
+## Example: How to avoid exporting unnecessary dependencies
 
 Assuming that the graphman is configured with home directory so that extensions are pulled into it with the default code. FYI, refer to https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
 
