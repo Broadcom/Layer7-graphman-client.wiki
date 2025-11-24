@@ -54,7 +54,7 @@ Edit the _$GRAPHMAN_HOME/**modules/graphman-extension-post-export.js**_ file and
 
 ```
 /*
- * Copyright ©  2024. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
+ * Copyright (c)  2024. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
  */
 
 module.exports = {
@@ -82,4 +82,31 @@ Now, run the **export **command with **_--options.excludeOTK_** option
 
 ```
 graphman export --service:full --variables.resolutionPath /some-service --options.excludeOTK
+```
+
+## Example: How to customize graphman request
+
+Assuming that the graphman is configured with home directory so that extensions are pulled into it with the default code. FYI, refer to https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
+
+Edit the _$GRAPHMAN_HOME/**modules/graphman-extension-pre-request.js**_ file and replace the existing code with the below one.
+
+```
+/*
+ * Copyright (c)  2025. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
+ */
+
+module.exports = {
+    /**
+     * Extension to enhance http request options.
+     * @param input http request options
+     * @param context partial execution context
+     */
+    apply: function (input, context) {
+        // Add your custom header to the HTTP request
+        input.headers["x-hello"] = "Hello, World!";
+        
+        return input;
+    }
+}
+
 ```
