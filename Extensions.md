@@ -61,7 +61,9 @@ module.exports = {
     /**
      * Extension to process gateway exported configuration.
      * @param input exported bundle
-     * @param context partial execution context
+     * @param context CLI operation execution context
+     * @param context.operation operation
+     * @param context.gateway gateway object
      * @param context.options CLI options
      */
     apply: function (input, context) {
@@ -97,14 +99,17 @@ Edit the _$GRAPHMAN_HOME/**modules/graphman-extension-pre-request.js**_ file and
 
 module.exports = {
     /**
-     * Extension to enhance http request options.
+     * Extension to enhance http request options
      * @param input http request options
-     * @param context partial execution context
+     * @param context CLI operation execution context
+     * @param context.operation operation
+     * @param context.gateway gateway object
+     * @param context.options CLI options
      */
     apply: function (input, context) {
         // Add your custom header to the HTTP request
         input.headers["x-hello"] = "Hello, World!";
-        
+        input.headers["y-hello"] = context.options.customGreetings; // Assuming that --options.customGreetings CLI argument is specified.
         return input;
     }
 }
