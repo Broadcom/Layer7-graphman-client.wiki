@@ -80,7 +80,7 @@ module.exports = {
 
 ```
 
-Now, run the **export **command with **_--options.excludeOTK_** option
+Now, run the **export** command with **_--options.excludeOTK_** option
 
 ```
 graphman export --service:full --variables.resolutionPath /some-service --options.excludeOTK
@@ -116,4 +116,10 @@ module.exports = {
     }
 }
 
+```
+
+Now, run the **export** command with **_--options.customGreetings_** option
+
+```
+graphman export --service:full --variables.resolutionPath /some-service --options.customGreetings "Hello, Graphman!"
 ```
