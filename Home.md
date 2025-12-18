@@ -28,9 +28,10 @@ provided Postman collection which provides samples for all the queries and mutat
 ## Compatibility Matrix
 The following table describes the compatibility of the Graphman client with the targeting Layer7 API Gateways.
 
-| Graphman Client | Layer7 API Gateway               |
-|-----------------|----------------------------------|
-| v1.3.*          | v11.1.1, v11.1.00, v11.0.00-CR03 |
-| v1.2.*          | v11.1.00                         |
-| v1.1            | v10.1-CR04, v11.0-CR02           |
-| v1.0.*          | v10.1-CR03, v11.0-CR01           |
+| Graphman Client | Layer7 API Gateway                        |
+|-----------------|-------------------------------------------|
+| v2.0.*          | v11.2.0, v11.1.3, v11.1.2, v11.1.1        |
+| v1.3.*          | v11.1.2, v11.1.1, v11.1.00, v11.0.00-CR03 |
+| v1.2.*          | v11.1.00                                  |
+| v1.1            | v10.1-CR04, v11.0-CR02                    |
+| v1.0.*          | v10.1-CR03, v11.0-CR01                    |
