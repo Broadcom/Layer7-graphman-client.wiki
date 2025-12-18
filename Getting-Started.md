@@ -26,8 +26,8 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > - And, no extension is needed to refer it.
 
 > [!IMPORTANT]
-> - Latest release available is **1.3.14**
-> - Please refer the [Previous Releases](./Previous-Releases) page for installing the older clients
+> - Latest release available is **2.0.9**
+> - Please refer the [Previous Releases](./Previous-Releases) page for installing the legacy clients
 
 Here, you may skip to the [Configure Home directory](#configure-home-directory) section.
 
@@ -113,11 +113,6 @@ graphman <operation> --help
 > As GraphQL schema is subjected to the frequent modifications, new or modified queries may not be compatible with the older gateways. 
 > 
 
-Supported schema(s) (i.e., version of the Layer7 API Gateway)
-- v11.1.2 (default)
-- v11.1.1
-- v11.1.00
-- v11.0.00-CR03
-
+Supported schema(s) (i.e., version of the Layer7 API Gateway) can be observed from [compatibility-matrix](https://github.com/Layer7-Community/graphman-client/wiki#compatibility-matrix)
 You can switch to the one of the above supported schemas either by specifying in the graphman.configuration file or using CLI argument (`--options.schema <schema>`) 
 
