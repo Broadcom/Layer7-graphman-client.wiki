@@ -109,7 +109,9 @@ module.exports = {
     apply: function (input, context) {
         // Add your custom header to the HTTP request
         input.headers["x-hello"] = "Hello, World!";
-        input.headers["y-hello"] = context.options.customGreetings; // Assuming that --options.customGreetings CLI argument is specified.
+        
+        // Assuming that --options.customGreetings CLI argument is specified.
+        input.headers["y-hello"] = context.options.customGreetings;
         return input;
     }
 }
