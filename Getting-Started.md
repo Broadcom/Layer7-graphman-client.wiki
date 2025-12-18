@@ -113,6 +113,7 @@ graphman <operation> --help
 > As GraphQL schema is subjected to the frequent modifications, new or modified queries may not be compatible with the older gateways. 
 > 
 
-Supported schema(s) (i.e., version of the Layer7 API Gateway) can be observed from [compatibility-matrix](https://github.com/Layer7-Community/graphman-client/wiki#compatibility-matrix)
-You can switch to the one of the above supported schemas either by specifying in the graphman.configuration file or using CLI argument (`--options.schema <schema>`) 
+Supported schema(s) (i.e., version of the Layer7 API Gateway) can be observed from [compatibility-matrix](https://github.com/Layer7-Community/graphman-client/wiki#compatibility-matrix).
+
+You can switch to the one of the supported schemas either by specifying in the graphman.configuration file or using CLI argument (`--options.schema <schema>`) 
 
