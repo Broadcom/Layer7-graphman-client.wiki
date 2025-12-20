@@ -1,7 +1,7 @@
 # Contents
 * [Home](./Home)
 * [Getting Started](./Getting-Started)
-* Command Reference
+* [Command Reference](./Command-Reference)
     * [Combine](./Combine-Command)
     * [Config](./Config-Command)
     * [Describe](./Describe-Command)

@@ -1,14 +1,168 @@
-Supported operations enable the user for managing the gateway configuration as standard bundles. Though the operations look independent, they can be batched for solving the variety of problems. Operations are customizable using global options. If interested, code extensions can be leveraged for advanced use-cases.
+# Command Reference
 
-Running the client with no arguments will show the list of supported operations.
+Supported commands (or operations) enable the user for managing the gateway configuration as standard bundles. Though the operations look independent, they can be batched for solving the variety of problems. Commands are customizable using global options. If interested, code extensions can be leveraged for advanced use-cases.
+
+Running the client with no arguments will show the list of supported commands.
 ```
 graphman
 ```
 
-Each individual operation/command is self-discoverable using `--help` option.
+Each individual command(operation) is self-discoverable using `--help` option.
 ```
 graphman <operation> --help
 ```
+
+## Command Categories
+
+### Configuration Management
+
+| Command | Description |
+|---------|-------------|
+| **[config](Config-Command.md)** | Initialize and manage Graphman home directory |
+| **[version](Version-Command.md)** | Display version and system information |
+| **[schema](Schema-Command.md)** | View GraphQL schema and entity types |
+| **[describe](Describe-Command.md)** | List and describe available queries |
+
+### Gateway Operations
+
+| Command | Description |
+|---------|-------------|
+| **[export](Export-Command.md)** | Export Gateway configuration as bundles |
+| **[import](Import-Command.md)** | Import bundles to Gateway |
+| **[diff](Diff-Command.md)** | Compare configurations and generate differences |
+| **[renew](Renew-Command.md)** | Refresh bundle with latest Gateway details |
+
+### Bundle Manipulation
+
+| Command | Description |
+|---------|-------------|
+| **[combine](Combine-Command.md)** | Merge multiple bundles into one |
+| **[slice](Slice-Command.md)** | Extract specific sections from a bundle |
+| **[explode](Explode-Command.md)** | Break bundle into multiple files |
+| **[implode](Implode-Command.md)** | Combine files back into a bundle |
+
+### Bundle Processing
+
+| Command | Description |
+|---------|-------------|
+| **[mappings](Mappings-Command.md)** | Define entity mapping instructions |
+| **[revise](Revise-Command.md)** | Update bundle to conform to schema changes |
+| **[validate](Validate-Command.md)** | Validate bundle entities and policy code |
+
+## Common Workflows
+
+### Environment Synchronization
+
+```bash
+# 1. Compare environments
+graphman diff --input-source @dev --input-target @prod --output sync.json
+
+# 2. Review differences
+cat sync.diff-report.json
+
+# 3. Apply changes
+graphman import --input sync.json --gateway prod
+```
+
+### Configuration Backup
+
+```bash
+# Export complete configuration
+graphman export --gateway prod --output backup-$(date +%Y%m%d).json
+
+# Explode for version control
+graphman explode --input backup.json --output config/ --options.level 2
+```
+
+### Selective Deployment
+
+```bash
+# Export from dev
+graphman export --gateway dev --output dev-config.json
+
+# Extract services and policies
+graphman slice --input dev-config.json --sections services policies --output deployment.json
+
+# Deploy to production
+graphman import --input deployment.json --gateway prod
+```
+
+### Cross-Environment Migration
+
+```bash
+# Export from source
+graphman export --gateway source --output source-config.json
+
+# Prepare for target (remove GOIDs)
+graphman revise --input source-config.json --output portable.json \
+  --options.normalize true \
+  --options.excludeGoids true
+
+# Import to target
+graphman import --input portable.json --gateway target
+```
+
+### Version Control Integration
+
+```bash
+# Export configuration
+graphman export --gateway dev --output temp.json
+
+# Explode for Git
+graphman explode --input temp.json --output repo/config/ --options.level 2
+rm temp.json
+
+# Commit to Git
+git add repo/config/
+git commit -m "Updated configuration"
+git push
+```
+
+## Quick Reference
+
+### Export Examples
+
+```bash
+# Export all
+graphman export --gateway prod --output all.json
+
+# Export specific service
+graphman export --using serviceByName --variables.name "MyService" --gateway prod --output service.json
+
+# Export with filter
+graphman export --using services --filter.services.folderPath.eq /APIs --gateway prod --output apis.json
+```
+
+### Import Examples
+
+```bash
+# Basic import
+graphman import --input bundle.json --gateway prod
+
+# Import with mappings
+graphman import --input bundle.json --gateway prod --options.bundleDefaultAction NEW_OR_UPDATE
+
+# Delete entities
+graphman import --using delete-bundle --input bundle.json --gateway dev --options.forceDelete true
+```
+
+### Bundle Manipulation
+
+```bash
+# Combine bundles
+graphman combine --inputs bundle1.json bundle2.json --output combined.json
+
+# Slice sections
+graphman slice --input bundle.json --sections services policies --output subset.json
+
+# Explode bundle
+graphman explode --input bundle.json --output exploded/ --options.level 2
+
+# Implode directory
+graphman implode --input exploded/ --output bundle.json
+```
+
+
 
 ## Using export command
 
