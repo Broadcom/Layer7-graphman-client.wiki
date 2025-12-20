@@ -138,18 +138,3 @@ The combine operation uses the following algorithm:
    - If no match is found, add the entity to the result
 4. Sort the final result bundle for consistent output
 
-### Entity Types Supported
-
-The combine command works with all Gateway entity types, including:
-- Services
-- Policies
-- Policy Fragments
-- Folders
-- Scheduled Tasks
-- JDBC Connections
-- JMS Destinations
-- Identity Providers
-- And all other Gateway configuration entities
-
----
-
