@@ -153,5 +153,4 @@ The combine command works with all Gateway entity types, including:
 
 ---
 
-**Copyright © 2025 Broadcom Inc. and its subsidiaries. All Rights Reserved.**
 
