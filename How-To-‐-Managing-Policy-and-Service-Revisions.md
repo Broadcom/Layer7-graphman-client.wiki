@@ -79,7 +79,7 @@ graphman import \
 
 **Note**: Revisions will be imported for the newly created services and policies.
 
-### Scenario 2: Activate Latest Revision
+### Scenario 2: Activate Latest Revision (@since 11.1.3 and later releases)
 
 #### Step 1: Import Services and Policies without immediate activation
 
