@@ -1,8 +1,129 @@
+# Extensions
+Graphman Client provides an extensibility mechanism that allows you to customize and enhance the behavior of various operations through extension points. Extensions are JavaScript modules that implement specific interfaces to intercept and modify data at key points in the Graphman workflow.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Available Extensions](#available-extensions)
+- [Extension Configuration](#extension-configuration)
+- [Creating Custom Extensions](#creating-custom-extensions)
+- [Extension Use Cases](#extension-use-cases)
+- [Best Practices](#best-practices)
+- [Troubleshooting](#troubleshooting)
+
+## Overview
+
+### What are Extensions?
+
+Extensions are pluggable JavaScript modules that allow you to:
+- Modify HTTP request options before sending to the Gateway
+- Transform exported bundles after retrieval from the Gateway
+- Process bundles before importing to the Gateway
+- Customize diff output for multiline text fields
+- Validate policy code against custom schemas
+
+### How Extensions Work
+
+1. **Registration**: Extensions are registered in the `graphman.configuration` file
+2. **Loading**: Graphman loads extension modules at runtime
+3. **Invocation**: Extensions are invoked at specific points during operation execution
+4. **Processing**: Each extension receives input data and context, processes it, and returns modified data
+
+### Extension Architecture
+
+```
+┌─────────────────┐
+│  Graphman CLI   │
+└────────┬────────┘
+         │
+         ├──> pre-request ──────> HTTP Request ──────> Gateway
+         │                                                │
+         │                                                ▼
+         │                                          Query/Mutation
+         │                                                │
+         │                                                ▼
+         ├──> post-export <────── Export Response <──────┘
+         │
+         ├──> pre-import ───────> Import Request ──────> Gateway
+         │
+         ├──> multiline-text-diff ──> Diff Operation
+         │
+         └──> policy-code-validator ──> Validate Operation
+```
+
 > [!NOTE]
 > Extensions can only be activated/processed from the configured home directory. Please consider configuring your workspace (home) directory for hosting the extensions. Ref: https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
 
+> [!NOTE]
+> Extension arguments (especially _context _argument) are revised since 2.0.9 release.
 
-Graphman Client introduces few extension points that are open to change. So that, user can extend the existing functionality (especially by loading the third-party modules).
+## Available Extensions
+
+### 1. pre-request
+
+**Purpose**: Modify HTTP request options before sending to the Gateway
+
+**When Invoked**: Before every GraphQL query or mutation request
+
+**Use Cases**:
+- Add custom HTTP headers
+- Modify authentication credentials
+- Configure proxy settings
+- Add request interceptors
+- Implement custom retry logic
+
+### 2. post-export
+
+**Purpose**: Process and transform bundles after exporting from the Gateway
+
+**When Invoked**: After receiving export response from the Gateway, before writing to output
+
+**Use Cases**:
+- Remove sensitive data from exported bundles
+- Transform entity properties
+- Add metadata or annotations
+- Filter out specific entities
+- Normalize data formats
+
+### 3. pre-import
+
+**Purpose**: Process and transform bundles before importing to the Gateway
+
+**When Invoked**: Before sending import mutation to the Gateway
+
+**Use Cases**:
+- Sanitize bundle data
+- Replace environment-specific values
+- Validate bundle structure
+- Transform entity properties
+- Add or remove entities based on rules
+
+### 4. multiline-text-diff
+
+**Purpose**: Compute detailed differences for multiline text fields (especially policy code)
+
+**When Invoked**: During `diff` operation when comparing entities with multiline text fields
+
+**Use Cases**:
+- Generate unified diff format for policy XML
+- Customize diff output format
+- Ignore whitespace differences
+- Highlight specific changes
+- Generate HTML diff reports
+
+### 5. policy-code-validator
+
+**Purpose**: Create custom JSON schema validators for policy code validation
+
+**When Invoked**: During `validate` operation when validating policy code
+
+**Use Cases**:
+- Use different JSON schema validator libraries
+- Configure validator options
+- Add custom validation formats
+- Implement custom validation logic
+
+Graphman Client introduces few extension points that are used to extend the command's functionality. Such that, bundles,  (especially by loading the third-party modules).
 By default, not all the extensions are enabled for use. Needed extensions can be enabled either by configuration file or using `--options.extensions` CLI argument.
 
 For example:
@@ -54,7 +175,7 @@ Edit the _$GRAPHMAN_HOME/**modules/graphman-extension-post-export.js**_ file and
 
 ```
 /*
- * Copyright (c)  2024. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
+ * Copyright (c)  2025. Broadcom Inc. and/or its subsidiaries. All Rights Reserved.
  */
 
 module.exports = {
