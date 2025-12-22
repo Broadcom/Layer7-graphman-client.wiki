@@ -79,7 +79,7 @@ graphman import \
 
 **Note**: Revisions will be imported for the newly created services and policies.
 
-### Scenario 2: Activate Latest Revision (@since 11.1.3 and later releases)
+### Scenario 2: Activate Latest Revision
 
 #### Step 1: Import Services and Policies without immediate activation
 
@@ -108,4 +108,4 @@ graphman import \
 - If latest revision is already active, no change occurs
 - Returns status for each policy/service
 
-
+**Note**: This scenario is applicable to Layer7 Gateway 11.1.3 and later releases.
