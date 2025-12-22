@@ -45,179 +45,9 @@ Revisions are versioned snapshots of policies and services. Each time you modify
 - Graphman enabled on the Gateway
 - User with appropriate permissions
 
-### Graphman Client Setup
-
-1. **Install Graphman Client**:
-```bash
-npm install -g @layer7/graphman
-```
-
-2. **Configure Gateway Connection**:
-```json
-{
-    "gateways": {
-        "target": {
-            "address": "https://gateway:8443/graphman",
-            "username": "admin",
-            "password": "password",
-            "rejectUnauthorized": false,
-            "allowMutations": true
-        }
-    }
-}
-```
-
-3. **Verify Connection**:
-```bash
-graphman version --gateway target
-```
-
 ## Common Scenarios
 
-### Scenario 1: Query Active Revision
-
-**Use Case**: Check which revision is currently active for a policy or service
-
-#### Query Active Policy Revision
-
-```bash
-graphman export \
-  --gateway target \
-  --query "query { policyByName(name: \"MyPolicy\") { name policyRevision { ordinal active comment time author } } }"
-```
-
-**Output**:
-```json
-{
-  "policyByName": {
-    "name": "MyPolicy",
-    "policyRevision": {
-      "ordinal": 3,
-      "active": true,
-      "comment": "Fixed authentication logic",
-      "time": "2025-12-22T10:30:00Z",
-      "author": "admin"
-    }
-  }
-}
-```
-
-#### Query Active Service Revision
-
-```bash
-graphman export \
-  --gateway target \
-  --query "query { serviceByResolutionPath(resolutionPath: \"/api/users\") { name policyRevision { ordinal active comment time } } }"
-```
-
-### Scenario 2: Query All Revisions
-
-**Use Case**: View complete revision history for a policy or service
-
-#### Query All Policy Revisions
-
-```bash
-graphman export \
-  --gateway target \
-  --query "query { policyByName(name: \"MyPolicy\") { name policyRevisions { ordinal active comment time author xml } } }"
-```
-
-**Output**:
-```json
-{
-  "policyByName": {
-    "name": "MyPolicy",
-    "policyRevisions": [
-      {
-        "ordinal": 1,
-        "active": false,
-        "comment": "Initial version",
-        "time": "2025-12-01T09:00:00Z",
-        "author": "admin",
-        "xml": "<?xml version=\"1.0\"?>..."
-      },
-      {
-        "ordinal": 2,
-        "active": false,
-        "comment": "Added rate limiting",
-        "time": "2025-12-10T14:20:00Z",
-        "author": "developer",
-        "xml": "<?xml version=\"1.0\"?>..."
-      },
-      {
-        "ordinal": 3,
-        "active": true,
-        "comment": "Fixed authentication logic",
-        "time": "2025-12-22T10:30:00Z",
-        "author": "admin",
-        "xml": "<?xml version=\"1.0\"?>..."
-      }
-    ]
-  }
-}
-```
-
-### Scenario 3: Activate Latest Revision
-
-**Use Case**: Ensure the latest revision is active (useful after imports)
-
-#### Using GraphQL Mutation
-
-Create a file `activate-latest.json`:
-
-```json
-{
-  "policies": [
-    {
-      "name": "MyPolicy",
-      "policyType": "INCLUDE"
-    },
-    {
-      "name": "AnotherPolicy",
-      "policyType": "INCLUDE"
-    }
-  ],
-  "services": [
-    {
-      "name": "UserService",
-      "resolutionPath": "/api/users"
-    },
-    {
-      "name": "OrderService",
-      "resolutionPath": "/api/orders"
-    }
-  ]
-}
-```
-
-Execute the mutation:
-
-```bash
-graphman import \
-  --gateway target \
-  --using queries/v11.2.0/set-policy-revisions.gql \
-  --variables activate-latest.json
-```
-
-#### Using Graphman Command
-
-```bash
-graphman import \
-  --gateway target \
-  --input bundle.json \
-  --options.activate true
-```
-
-**What Happens**:
-- Gateway checks the latest revision ordinal
-- If latest revision is not active, it activates it
-- If latest revision is already active, no change occurs
-- Returns status for each policy/service
-
-
-### Scenario 5: Migrate Revisions Between Gateways
-
-**Use Case**: Copy policies/services with their complete revision history
+### Scenario 1: Migrate Revisions Between Gateways
 
 #### Step 1: Export with Revisions
 
@@ -225,12 +55,11 @@ graphman import \
 graphman export \
   --gateway source \
   --using all \
-  --variables.policyRevisions true \
-  --variables.serviceRevisions true \
+  --variables.includePolicyRevisions true \
   --output bundle-with-revisions.json
 ```
 
-**Note**: By default, exports include only the active revision. Use the variables above to include all revisions.
+**Note**: By default, exports don't include revisions. Use the variables above to include them.
 
 #### Step 2: Import with Revision Migration
 
@@ -248,104 +77,35 @@ graphman import \
 - Active revision status is preserved
 - Comments and timestamps are retained
 
-#### Alternative: Query-Based Export
+**Note**: Revisions will be imported for the newly created services and policies.
 
-Create `export-with-revisions.gql`:
+### Scenario 2: Activate Latest Revision
 
-```graphql
-query ExportWithRevisions {
-  policies {
-    goid
-    guid
-    name
-    policyType
-    folderPath
-    policyRevisions {
-      ordinal
-      active
-      comment
-      author
-      time
-      xml
-    }
-  }
-  
-  services {
-    goid
-    guid
-    name
-    resolutionPath
-    serviceType
-    folderPath
-    enabled
-    properties
-    policyRevisions {
-      ordinal
-      active
-      comment
-      author
-      time
-      xml
-    }
-  }
-}
-```
-
-Execute:
-
-```bash
-graphman export \
-  --gateway source \
-  --using export-with-revisions.gql \
-  --output full-history.json
-```
-
-### Scenario 6: Rollback to Previous Revision
-
-**Use Case**: Revert to a previous version after a problematic deployment
-
-#### Step 1: Identify Target Revision
-
-```bash
-graphman export \
-  --gateway target \
-  --query "query { policyByName(name: \"MyPolicy\") { policyRevisions { ordinal active comment time } } }"
-```
-
-**Output**:
-```json
-{
-  "policyRevisions": [
-    { "ordinal": 1, "active": false, "comment": "Initial", "time": "2025-12-01T09:00:00Z" },
-    { "ordinal": 2, "active": false, "comment": "Working version", "time": "2025-12-10T14:20:00Z" },
-    { "ordinal": 3, "active": true, "comment": "Broken deployment", "time": "2025-12-22T10:30:00Z" }
-  ]
-}
-```
-
-#### Step 2: Activate Previous Revision
-
-Create `rollback.json`:
-
-```json
-{
-  "refInput": {
-    "name": "MyPolicy",
-    "policyType": "INCLUDE"
-  },
-  "revision": 2,
-  "activate": true,
-  "comment": "Rollback to working version"
-}
-```
-
-Execute mutation:
+#### Step 1: Import Services and Policies without immediate activation
 
 ```bash
 graphman import \
   --gateway target \
-  --query "mutation($refInput: PolicyRefInput!, $revision: Long!, $activate: Boolean!, $comment: String) { updatePolicyRevision(refInput: $refInput, revision: $revision, activate: $activate, comment: $comment) { detailedStatus { status description } } }" \
-  --variables rollback.json
+  --input bundle-with-services-and-policies.json \
+  --options.comment "Staging v1.23 changes"
+  --options.activate false
 ```
+
+#### Step 2: Activate them on demand
+
+```bash
+graphman import \
+  --gateway target \
+  --using set-policy-revisions \
+  --input bundle-with-services-and-policies.json \
+  --options.comment "Activating v1.23 changes"
+  --options.activate true
+```
+
+**What Happens**:
+- Gateway checks the latest revision ordinal
+- If latest revision is not active, it activates it
+- If latest revision is already active, no change occurs
+- Returns status for each policy/service
 
 
