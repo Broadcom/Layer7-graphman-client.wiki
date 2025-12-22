@@ -41,7 +41,7 @@ Extensions are pluggable JavaScript modules that allow you to:
 > Extensions can only be activated/processed from the configured home directory. Please consider configuring your workspace (home) directory for hosting the extensions. Ref: https://github.com/Layer7-Community/graphman-client/wiki/Getting-Started#configure-home-directory
 
 > [!NOTE]
-> Extension arguments (especially _context _argument) are revised since 2.0.9 release.
+> Extension argument (_context_) is revised since 2.0.9 release.
 
 ## Available Extensions
 
