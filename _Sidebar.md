@@ -26,5 +26,5 @@
 * [Deprecated Entity Types](./Deprecated-entity-types)
 * [Troubleshooting](./Troubleshooting)
 * How to
-    * [How to active latest policy revisions](./How-to-activate-latest-policy-revisions)
+    * [Manage Policy and Service Revisions](./How-To-‐-Managing-Policy-and-Service-Revisions)
 * [Previous Releases](./Previous-Releases)
