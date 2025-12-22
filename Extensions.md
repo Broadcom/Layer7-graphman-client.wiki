@@ -1,26 +1,12 @@
 # Extensions
 Graphman Client provides an extensibility mechanism that allows you to customize and enhance the behavior of various operations through extension points. Extensions are JavaScript modules that implement specific interfaces to intercept and modify data at key points in the Graphman workflow.
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Available Extensions](#available-extensions)
-- [Extension Configuration](#extension-configuration)
-- [Creating Custom Extensions](#creating-custom-extensions)
-- [Extension Use Cases](#extension-use-cases)
-- [Best Practices](#best-practices)
-- [Troubleshooting](#troubleshooting)
-
-## Overview
-
 ### What are Extensions?
 
 Extensions are pluggable JavaScript modules that allow you to:
 - Modify HTTP request options before sending to the Gateway
-- Transform exported bundles after retrieval from the Gateway
-- Process bundles before importing to the Gateway
-- Customize diff output for multiline text fields
-- Validate policy code against custom schemas
+- Process input/output bundles
+- Process input/output details by loading third-party modules if required
 
 ### How Extensions Work
 
