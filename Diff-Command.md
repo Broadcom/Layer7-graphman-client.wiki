@@ -33,7 +33,7 @@ graphman diff --input-report <input-report-file>
 |-----------|-------------|---------|
 | `--input-source` | Source bundle file or gateway (prefix with `@`) | Required |
 | `--input-target` | Target bundle file or gateway (prefix with `@`) | Required |
-| `--input-mappings` | File with GOID/GUID mappings between environments | None |
+| `--input-mappings` | @since 2.0.9 File with GOID/GUID mappings between environments | None |
 | `--output` | Output file for difference bundle | Standard output |
 | `--output-report` | Detailed difference report file | `<output>.diff-report.json` |
 | `--output-id-mappings` | GOID/GUID mappings file | `<output>.id-mappings.json` |
