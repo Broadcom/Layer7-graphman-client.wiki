@@ -33,7 +33,7 @@ graphman diff --input-report <input-report-file>
 |-----------|-------------|---------|
 | `--input-source` | Source bundle file or gateway (prefix with `@`) | Required |
 | `--input-target` | Target bundle file or gateway (prefix with `@`) | Required |
-| `--input-mappings` | @since 2.0.9 File with GOID/GUID mappings between environments | None |
+| `--input-mappings` | _@since 2.0.9_ File with GOID/GUID mappings between environments | None |
 | `--output` | Output file for difference bundle | Standard output |
 | `--output-report` | Detailed difference report file | `<output>.diff-report.json` |
 | `--output-id-mappings` | GOID/GUID mappings file | `<output>.id-mappings.json` |
@@ -141,7 +141,34 @@ graphman diff --input-source source.json --input-target target.json \
 
 ### With External Mappings
 
-Use pre-defined GOID/GUID mappings:
+Use pre-defined mappings for resolving GOID/GUID differences:
+Most of the cases, GOID/GUID differences will be resolved if the entities are defined with the same identity across the environments. When they don't, external mappings would help to resolve such differences.
+
+Prepare mappings
+```json
+{
+  "mappings": {
+    "internalUsers": [
+      {
+        "source": {
+          "login": "alice"
+        },
+        "target": {
+          "login": "prod-alice"
+        }
+      },
+      {
+        "source": {
+          "login": "bob"
+        },
+        "target": {
+          "login": "regex:.*-bob"
+        }
+      }
+    ]
+  }
+}
+```
 
 ```bash
 graphman diff --input-source source.json --input-target target.json \
