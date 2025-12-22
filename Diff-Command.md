@@ -144,7 +144,7 @@ graphman diff --input-source source.json --input-target target.json \
 Use pre-defined mappings for resolving GOID/GUID differences:
 Most of the cases, GOID/GUID differences will be resolved if the entities are defined with the same identity across the environments. When they don't, external mappings would help to resolve such differences.
 
-Prepare mappings
+Prepare known mappings in known-mappings.json file
 ```json
 {
   "mappings": {
