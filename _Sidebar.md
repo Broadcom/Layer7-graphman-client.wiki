@@ -25,5 +25,6 @@
 * [Using Graphman in Postman](./Using-Graphman-in-Postman)
 * [Deprecated Entity Types](./Deprecated-entity-types)
 * [Troubleshooting](./Troubleshooting)
-* [How to](/How-to-activate-policy-revisions)
+* How to
+    * [How to active latest policy revisions](/How-to-activate-latest-policy-revisions)
 * [Previous Releases](./Previous-Releases)
