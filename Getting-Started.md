@@ -26,6 +26,9 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > - And, no extension is needed to refer it.
 
 > [!IMPORTANT]
+> - Broadcom's NPM registry is protected by token based authentication. Please refer [Graphman Client Artifacts](https://techdocs.broadcom.com/us/en/ca-enterprise-software/layer7-api-management/overview/apim/downloading-apim-artifacts-from-broadcom-artifactory/graphman-artifacts.html) for how to get authorized token for installing the NPM packages from the Broadcom's registry.
+
+> [!IMPORTANT]
 > - Latest release available is **2.0.9**
 > - Please refer the [Previous Releases](./Previous-Releases) page for installing the legacy clients
 
