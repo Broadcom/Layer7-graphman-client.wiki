@@ -32,6 +32,8 @@ Extensions are pluggable JavaScript modules that allow you to:
          │
          ├──> pre-import ───────> Import Request ──────> Gateway
          │
+         ├──> Revise Operation ─────> Revised bundle ─────> post-revise ─────> Revised bundle
+         │
          ├──> multiline-text-diff ──> Diff Operation
          │
          └──> policy-code-validator ──> Validate Operation
@@ -84,7 +86,17 @@ Extensions are pluggable JavaScript modules that allow you to:
 - Transform entity properties
 - Add or remove entities based on rules
 
-### 4. multiline-text-diff
+### 4. post-revise
+
+**Purpose**: Process and transform bundles after revising from one schema to another
+
+**When Invoked**: After revising the bundle to the chosen schema, before writing to output
+
+**Use Cases**:
+- Transform entity properties
+- Final revise stage where user can define the additional revision tasks that are not addressed via standard revise operation
+
+### 5. multiline-text-diff
 
 **Purpose**: Compute detailed differences for multiline text fields (especially policy code)
 
@@ -102,7 +114,7 @@ Extensions are pluggable JavaScript modules that allow you to:
 - once enabled, make sure this package is installed, available for use
   - `npm install diff@5.2.0 --global`
 
-### 5. policy-code-validator
+### 6. policy-code-validator
 
 **Purpose**: Create custom JSON schema validators for policy code validation
 
