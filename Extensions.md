@@ -86,7 +86,7 @@ Extensions are pluggable JavaScript modules that allow you to:
 - Transform entity properties
 - Add or remove entities based on rules
 
-### 4. post-revise
+### 4. post-revise (_since **2.0.16**_)
 
 **Purpose**: Process and transform bundles after revising from one schema to another
 
