@@ -88,7 +88,7 @@ Extensions are pluggable JavaScript modules that allow you to:
 
 ### 4. post-revise
 
-**Since**: 2.0.16
+**Since**: 2.0.17
 
 **Purpose**: Process and transform bundles after revising from one schema to another
 
