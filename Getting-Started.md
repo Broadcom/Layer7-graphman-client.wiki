@@ -29,7 +29,7 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > - Broadcom's NPM registry is protected by the token-based authentication. Refer [Graphman Client Artifacts](https://techdocs.broadcom.com/us/en/ca-enterprise-software/layer7-api-management/overview/apim/downloading-apim-artifacts-from-broadcom-artifactory/graphman-artifacts.html) to learn how to use the registry token to install NPM packages from the Broadcom Artifactory.
 
 > [!IMPORTANT]
-> - Latest release available is **2.0.9**
+> - Latest release available is **2.0.17**
 > - Please refer the [Previous Releases](./Previous-Releases) page for installing the legacy clients
 
 Here, you may skip to the [Configure Home directory](#configure-home-directory) section.
@@ -64,23 +64,39 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 
 ```
 {
+    "credentials": {
+        "default": {
+            "username": "admin",
+            "password": "7layer",
+            "keyFilename": null,
+            "certFilename": null,
+            "keyPassphrase": null
+        }
+    },
+
     "gateways": {
         "default": {
             "address": "https://localhost:8443/graphman",
-            "username": "admin",
-            "password": "7layer",
-            "rejectUnauthorized": false,
-            "keyFilename": null,  /* key for mTLS based authentication */
-            "certFilename": null,  /* cert for mTLS based authentication */
+            "credential": "default",
+            "rejectUnauthorized": true,
             "passphrase": "7layer",
-            "allowMutations": false  /* true to allow mutations */
+            "allowMutations": false
         }
     },
 
     "options": {
         "log": "info",
+        "schema": null,
+        "excludeDeprecatedFields": true,
         "policyCodeFormat": "xml",
-        "keyFormat": "p12"
+        "keyFormat": "p12",
+        "caFilename": null,
+        "extensions": [
+            "pre-request",
+            "post-export",
+            "pre-import",
+            "post-revise"
+        ]
     }
 }
 ```
@@ -91,6 +107,9 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 > In order to protect the gateways from the accidental mutations, by default, mutation based queries are disallowed. You must enable them by setting the _allowMutations_ field of the gateway profile to _true_.
 > It is recommended to set this value to false in the profile, and override it from the CLI arguments (`--gateways.<profile>.allowMutations`).
 > 
+
+> [!NOTE]
+> This configuration format is revised since 2.0.17 release. Still, the latest client honors the old configuration format as it is.
 
 ## Now, you are ready to start using it. 
 
