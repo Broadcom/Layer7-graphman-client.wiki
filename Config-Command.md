@@ -197,33 +197,47 @@ This will:
 </details>
 
 
-| Old Format (Deprecated)                                                                                                                                                                                                                                                                                                                                                                                                                                                       | New Format (Recommended)                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| <pre>{<br>  "gateways": {<br>    "default": {<br>      "address": "https://localhost:8443/graphman",<br>      "username": "admin",<br>      "password": "7layer",<br>      "rejectUnauthorized": false,<br>      "keyFilename": null,<br>      "certFilename": null,<br>      "passphrase": "7layer",<br>      "allowMutations": false<br>    }<br>  },<br>  "options": {<br>    "log": "info",<br>    "policyCodeFormat": "xml",<br>    "keyFormat": "p12"<br>  }<br>}</pre> | <pre>{<br>  "credentials": {<br>    "default": {<br>      "username": "admin",<br>      "password": "7layer",<br>      "keyFilename": null,<br>      "certFilename": null,<br>      "keyPassphrase": null<br>    }<br>  },<br>  "gateways": {<br>    "default": {<br>      "address": "https://localhost:8443/graphman",<br>      "credential": "default",<br>      "rejectUnauthorized": true,<br>      "passphrase": "7layer",<br>      "allowMutations": false<br>    }<br>  },<br>  "options": {<br>    "log": "info",<br>    "schema": null,<br>    "excludeDeprecatedFields": true,<br>    "policyCodeFormat": "xml",<br>    "keyFormat": "p12",<br>    "caFilename": null,<br>    "extensions": [<br>      "pre-request",<br>      "post-export",<br>      "pre-import",<br>      "post-revise"<br>    ]<br>  }<br>}</pre> |
+### Configuration Field Descriptions
 
+#### Credentials Section
 
-### Gateway Configuration
+The `credentials` section defines reusable authentication profiles that can be referenced by multiple gateways.
 
-Each gateway profile contains:
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `username` | string | Yes | Admin username for gateway authentication |
+| `password` | string | Yes* | Admin password (can be plain text or encoded with `encoded:` prefix) |
+| `keyFilename` | string | No | Path to client key file for mTLS authentication (e.g., `.p12` or `.pem` file) |
+| `certFilename` | string | No | Path to client certificate file for mTLS authentication (`.pem` file) |
+| `keyPassphrase` | string | No | Passphrase to decrypt the client key file if it's encrypted |
 
-| Field | Description | Required |
-|-------|-------------|----------|
-| `address` | Gateway URL (https://host:port) | Yes |
-| `username` | Admin username | Yes |
-| `password` | Admin password (can be encoded) | Yes |
-| `rejectUnauthorized` | Validate SSL certificates | No (default: true) |
-| `allowMutations` | Allow import operations | No (default: false) |
-| `passphrase` | Key passphrase (if needed) | No |
-| `keyPath` | Path to client key | No |
-| `certPath` | Path to client certificate | No |
+*Required unless using mTLS authentication with `keyFilename` and `certFilename`
 
-### Global Options
+#### Gateways Section
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `log` | Log level (error, warn, info, fine) | `info` |
-| `schema` | Default schema version | Latest version |
-| `extensions` | Custom extension paths | None |
+The `gateways` section defines gateway connection profiles. You can define multiple gateway profiles and reference them using the `--gateway` parameter.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `address` | string | Yes | Gateway base URL (e.g., `https://localhost:8443/graphman`) |
+| `credential` | string | Yes | Name of the credential profile to use from the `credentials` section |
+| `rejectUnauthorized` | boolean | No | Whether to validate SSL certificates. Set to `false` for self-signed certs. Default: `true` |
+| `passphrase` | string | No | Additional passphrase for gateway operations (if required by gateway) |
+| `allowMutations` | boolean | No | Whether to allow mutation operations (import, delete). Default: `false` for safety |
+
+#### Options Section
+
+The `options` section defines global configuration settings for the Graphman client.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `log` | string | No | Log level: `error`, `warn`, `info`, or `fine`. Default: `info` |
+| `schema` | string | No | GraphQL schema version to use (e.g., `v11.2.0`). Default: latest supported version |
+| `excludeDeprecatedFields` | boolean | No | Whether to exclude deprecated fields from queries. Default: `true` |
+| `policyCodeFormat` | string | No | Format for policy code: `xml` or `json`. Default: `xml` |
+| `keyFormat` | string | No | Format for private keys: `p12` or `pem`. Default: `p12` |
+| `caFilename` | string | No | Path to custom CA certificate file for SSL validation |
+| `extensions` | array | No | List of extension module names to load (e.g., `["pre-request", "post-export"]`) |
 
 ## Use Cases
 
