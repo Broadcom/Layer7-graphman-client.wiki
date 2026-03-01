@@ -49,6 +49,7 @@ A Graphman home directory contains:
 │   ├── graphman-extension-pre-request.js
 │   ├── graphman-extension-post-export.js
 │   ├── graphman-extension-pre-import.js
+│   ├── graphman-extension-post-revise.js
 │   ├── graphman-extension-multiline-text-diff.js
 │   └── graphman-extension-policy-code-validator.js
 └── queries/                    # Custom queries (optional)
@@ -73,11 +74,15 @@ graphman config
 info: home /path/to/graphman/home
 info: configuration
 {
+  "credentials": {
+    "default": {
+      "username": "admin",
+      "password": "password"
+    }
+  },
   "gateways": {
     "default": {
       "address": "https://gateway.example.com:8443",
-      "username": "admin",
-      "password": "encoded:abc123...",
       "rejectUnauthorized": true,
       "allowMutations": false
     }
@@ -103,6 +108,7 @@ info: initializing home /path/to/my-graphman-home
 info:   creating extension module graphman-extension-pre-request.js
 info:   creating extension module graphman-extension-post-export.js
 info:   creating extension module graphman-extension-pre-import.js
+info:   creating extension module graphman-extension-post-revise.js
 info:   creating extension module graphman-extension-multiline-text-diff.js
 info:   creating extension module graphman-extension-policy-code-validator.js
 info:   creating default configuration
@@ -126,23 +132,11 @@ This will:
 
 ### Default Configuration Structure
 
-```json
-{
-  "gateways": {
-    "default": {
-      "address": "https://localhost:8443",
-      "username": "admin",
-      "password": "password",
-      "rejectUnauthorized": true,
-      "allowMutations": false
-    }
-  },
-  "options": {
-    "log": "info",
-    "schema": "v11.2.0"
-  }
-}
-```
+
+| Old Format (Deprecated)                                                                                                                                                                                                                                                                                                                                                                                                                                                       | New Format (Recommended)                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <pre>{<br>  "gateways": {<br>    "default": {<br>      "address": "https://localhost:8443/graphman",<br>      "username": "admin",<br>      "password": "7layer",<br>      "rejectUnauthorized": false,<br>      "keyFilename": null,<br>      "certFilename": null,<br>      "passphrase": "7layer",<br>      "allowMutations": false<br>    }<br>  },<br>  "options": {<br>    "log": "info",<br>    "policyCodeFormat": "xml",<br>    "keyFormat": "p12"<br>  }<br>}</pre> | <pre>{<br>  "credentials": {<br>    "default": {<br>      "username": "admin",<br>      "password": "7layer",<br>      "keyFilename": null,<br>      "certFilename": null,<br>      "keyPassphrase": null<br>    }<br>  },<br>  "gateways": {<br>    "default": {<br>      "address": "https://localhost:8443/graphman",<br>      "credential": "default",<br>      "rejectUnauthorized": true,<br>      "passphrase": "7layer",<br>      "allowMutations": false<br>    }<br>  },<br>  "options": {<br>    "log": "info",<br>    "schema": null,<br>    "excludeDeprecatedFields": true,<br>    "policyCodeFormat": "xml",<br>    "keyFormat": "p12",<br>    "caFilename": null,<br>    "extensions": [<br>      "pre-request",<br>      "post-export",<br>      "pre-import",<br>      "post-revise"<br>    ]<br>  }<br>}</pre> |
+
 
 ### Gateway Configuration
 
