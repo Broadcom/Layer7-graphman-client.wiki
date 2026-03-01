@@ -132,6 +132,70 @@ This will:
 
 ### Default Configuration Structure
 
+```json
+{
+  "credentials": {
+    "default": {
+      "username": "admin",
+      "password": "7layer",
+      "keyFilename": null,
+      "certFilename": null,
+      "keyPassphrase": null
+    }
+  },
+  "gateways": {
+    "default": {
+      "address": "https://localhost:8443/graphman",
+      "credential": "default",
+      "rejectUnauthorized": true,
+      "passphrase": "7layer",
+      "allowMutations": false
+    }
+  },
+  "options": {
+    "log": "info",
+    "schema": null,
+    "excludeDeprecatedFields": true,
+    "policyCodeFormat": "xml",
+    "keyFormat": "p12",
+    "caFilename": null,
+    "extensions": [
+      "pre-request",
+      "post-export",
+      "pre-import",
+      "post-revise"
+    ]
+  }
+}
+```
+
+<details>
+<summary><strong>Old Format (Deprecated - Click to expand)</strong></summary>
+
+```json
+{
+  "gateways": {
+    "default": {
+      "address": "https://localhost:8443/graphman",
+      "username": "admin",
+      "password": "7layer",
+      "rejectUnauthorized": false,
+      "keyFilename": null,
+      "certFilename": null,
+      "passphrase": "7layer",
+      "allowMutations": false
+    }
+  },
+  "options": {
+    "log": "info",
+    "policyCodeFormat": "xml",
+    "keyFormat": "p12"
+  }
+}
+```
+
+</details>
+
 
 | Old Format (Deprecated)                                                                                                                                                                                                                                                                                                                                                                                                                                                       | New Format (Recommended)                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
