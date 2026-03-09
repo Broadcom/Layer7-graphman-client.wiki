@@ -32,6 +32,9 @@ Finally, make sure the gateway that you want to talk to is ready with Graphman i
 > - Latest release available is **2.0.17**
 > - Please refer the [Previous Releases](./Previous-Releases) page for installing the legacy clients
 
+> [!IMPORTANT]
+> - It is NOT recommended to use this client from the system where the gateway is deployed. Installing the node and its associated components on the system running the gateway would unnecessarily increase the risk of vulnerability.
+
 Here, you may skip to the [Configure Home directory](#configure-home-directory) section.
 
 ## Update the client from registry
