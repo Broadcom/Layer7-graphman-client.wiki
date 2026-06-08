@@ -242,15 +242,6 @@ graphman slice --input with-deps.json \
   --output deployment-ready.json
 ```
 
-### Global Filters
-
-Apply filters across all sections:
-
-```bash
-graphman slice --input bundle.json --sections "*" \
-  --filter.*.folderPath regex "^/Production" \
-  --output production-entities.json
-```
 
 ### Section-Specific Filters
 
