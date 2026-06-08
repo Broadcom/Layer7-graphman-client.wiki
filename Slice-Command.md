@@ -9,7 +9,7 @@ The `slice` command extracts specific sections (entity types) from a Gateway con
 ```bash
 graphman slice --input <input-file> [--sections <section> <section>...]
   [--output <output-file>]
-  [--filter.<section>.<field-name> [<matching-criteria>.]<field-value>]
+  [--filter.<section>.<field-name> [<matching-criteria>] <field-value>]
 ```
 
 ## Parameters
@@ -101,7 +101,7 @@ Extract services in a specific folder:
 
 ```bash
 graphman slice --input bundle.json --sections services \
-  --filter.services.folderPath.eq /APIs/External \
+  --filter.services.folderPath /APIs/External \
   --output external-apis.json
 ```
 
@@ -109,7 +109,7 @@ Extract enabled services only:
 
 ```bash
 graphman slice --input bundle.json --sections services \
-  --filter.services.enabled.eq true \
+  --filter.services.enabled true \
   --output enabled-services.json
 ```
 
@@ -129,8 +129,8 @@ Combine multiple filter criteria:
 
 ```bash
 graphman slice --input bundle.json --sections services \
-  --filter.services.enabled.eq true \
-  --filter.services.folderPath.regex "^/Production" \
+  --filter.services.enabled true \
+  --filter.services.folderPath regex "^/Production" \
   --output prod-enabled-services.json
 ```
 
@@ -173,7 +173,7 @@ Extract reusable policies and fragments:
 ```bash
 graphman slice --input bundle.json \
   --sections policies policyFragments \
-  --filter.policies.folderPath.eq /Library \
+  --filter.policies.folderPath /Library \
   --output policy-library.json
 ```
 
@@ -199,7 +199,7 @@ Identify entities for deletion:
 ```bash
 graphman slice --input current-config.json \
   --sections services \
-  --filter.services.folderPath.eq /Deprecated \
+  --filter.services.folderPath /Deprecated \
   --output to-delete.json
 ```
 
@@ -217,13 +217,13 @@ graphman diff --input-source dev-services.json --input-target prod-services.json
 
 | Criteria | Description | Example |
 |----------|-------------|---------|
-| `eq`, `equals` | Exact match (default) | `--filter.services.name.eq MyService` |
-| `neq` | Not equals | `--filter.services.enabled.neq false` |
-| `regex` | Regular expression | `--filter.services.name.regex ^API.*` |
-| `gt` | Greater than | `--filter.services.version.gt 5` |
-| `lt` | Less than | `--filter.services.version.lt 10` |
-| `gte` | Greater than or equals | `--filter.services.version.gte 1` |
-| `lte` | Less than or equals | `--filter.services.version.lte 5` |
+| `eq` | Exact match (default) | `--filter.services.name eq MyService` |
+| `neq` | Not equals | `--filter.services.enabled neq false` |
+| `regex` | Regular expression | `--filter.services.name regex ^API.*` |
+| `gt` | Greater than | `--filter.services.version gt 5` |
+| `lt` | Less than | `--filter.services.version lt 10` |
+| `gte` | Greater than or equals | `--filter.services.version gte 1` |
+| `lte` | Less than or equals | `--filter.services.version lte 5` |
 
 ## Advanced Usage
 
@@ -248,7 +248,7 @@ Apply filters across all sections:
 
 ```bash
 graphman slice --input bundle.json --sections "*" \
-  --filter.*.folderPath.regex "^/Production" \
+  --filter.*.folderPath regex "^/Production" \
   --output production-entities.json
 ```
 
@@ -259,8 +259,8 @@ Different filters for different sections:
 ```bash
 graphman slice --input bundle.json \
   --sections services policies \
-  --filter.services.enabled.eq true \
-  --filter.policies.policyType.eq "Include" \
+  --filter.services.enabled true \
+  --filter.policies.policyType "Include" \
   --output filtered.json
 ```
 
@@ -361,7 +361,7 @@ If output is empty, ensure:
 ### Filter Not Working
 
 Verify:
-- Filter syntax: `--filter.<section>.<field>.<criteria> <value>`
+- Filter syntax: `--filter.<section>.<field> <criteria> <value>`
 - Field names match entity structure
 - Matching criteria is valid
 
