@@ -9,7 +9,7 @@ The `export` command retrieves Gateway configuration using GraphQL queries and s
 ```bash
 graphman export [--using <query>] [--variables.<name> <value>,...] [--gateway <name>]
   [--output <output-file>]
-  [--filter.<section>.<field-name> [<matching-criteria>.]<field-value>]
+  [--filter.<section>.<field-name> [<matching-criteria>] <field-value>]
   [--options.<name> <value>,...]
 ```
 
@@ -56,13 +56,13 @@ Filters can be applied at multiple levels:
 
 | Criteria | Description | Example |
 |----------|-------------|---------|
-| `eq`, `equals` | Exact match (default) | `--filter.services.name.eq MyService` |
-| `neq` | Not equals | `--filter.services.enabled.neq false` |
-| `regex` | Regular expression | `--filter.services.name.regex ^API.*` |
-| `gt` | Greater than | `--filter.policies.version.gt 5` |
-| `lt` | Less than | `--filter.policies.version.lt 10` |
-| `gte` | Greater than or equals | `--filter.services.version.gte 1` |
-| `lte` | Less than or equals | `--filter.services.version.lte 5` |
+| `eq`, `equals` | Exact match (default) | `--filter.services.name MyService` or `--filter.services.name eq MyService` |
+| `neq` | Not equals | `--filter.services.enabled neq false` |
+| `regex` | Regular expression | `--filter.services.name regex ^API.*` |
+| `gt` | Greater than | `--filter.policies.version gt 5` |
+| `lt` | Less than | `--filter.policies.version lt 10` |
+| `gte` | Greater than or equals | `--filter.services.version gte 1` |
+| `lte` | Less than or equals | `--filter.services.version lte 5` |
 
 ## Examples
 
@@ -159,7 +159,7 @@ graphman export --using all --options.excludeGoids true --gateway dev --output m
 Export only specific services for deployment:
 
 ```bash
-graphman export --using services --filter.services.folderPath.eq /Release/v2.0 --gateway dev --output release-v2.0.json
+graphman export --using services --filter.services.folderPath /Release/v2.0 --gateway dev --output release-v2.0.json
 ```
 
 ### 4. Version Control
@@ -211,8 +211,8 @@ Combine multiple filters:
 
 ```bash
 graphman export --using services \
-  --filter.services.enabled.eq true \
-  --filter.services.folderPath.regex "^/Production" \
+  --filter.services.enabled true \
+  --filter.services.folderPath regex "^/Production" \
   --gateway prod --output prod-enabled-services.json
 ```
 
