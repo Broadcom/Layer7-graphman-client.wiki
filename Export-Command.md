@@ -46,10 +46,10 @@ graphman export [--using <query>] [--variables.<name> <value>,...] [--gateway <n
 
 ### Filtering
 
-Filters can be applied at multiple levels:
+Filters can only be applied at section level:
 
 - **Section-level filters**: Apply to specific entity types (e.g., `--filter.services.name`)
-- **Global filters**: Apply to all entity types using `*` (e.g., `--filter.*.folderPath`)
+- When matching criteria is omitted, it will be defaulted to equals (i.e., _**eq**_)
 - Multiple filters are combined with AND logic
 
 ### Supported Matching Criteria
@@ -95,13 +95,13 @@ graphman export --using serviceByName --variables.name "My API Service" --gatewa
 Export services in a specific folder:
 
 ```bash
-graphman export --using services --filter.services.folderPath.eq /APIs/External --gateway prod --output external-apis.json
+graphman export --using services --filter.services.folderPath /APIs/External --gateway prod --output external-apis.json
 ```
 
 Export services matching a name pattern:
 
 ```bash
-graphman export --using services --filter.services.name.regex "^Customer.*" --gateway prod --output customer-services.json
+graphman export --using services --filter.services.name regex "^Customer.*" --gateway prod --output customer-services.json
 ```
 
 ### Export with Policy Revisions
