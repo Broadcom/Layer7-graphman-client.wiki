@@ -56,7 +56,7 @@ Filters can only be applied at section level:
 
 | Criteria | Description | Example |
 |----------|-------------|---------|
-| `eq`, `equals` | Exact match (default) | `--filter.services.name MyService` or `--filter.services.name eq MyService` |
+| `eq` | Exact match (default) | `--filter.services.name MyService` or `--filter.services.name eq MyService` |
 | `neq` | Not equals | `--filter.services.enabled neq false` |
 | `regex` | Regular expression | `--filter.services.name regex ^API.*` |
 | `gt` | Greater than | `--filter.policies.version gt 5` |
