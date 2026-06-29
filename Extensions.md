@@ -133,6 +133,20 @@ Extensions are pluggable JavaScript modules that allow you to:
 - once enabled, make sure this package is installed, available for use
   - `npm install ajv --global`
 
+### 7. http-proxy
+
+**Purpose**: To establish gateway connectivity via http proxies
+
+**When Invoked**: During the gateway connection
+
+**Use Cases**:
+- Establishing the gateway connection via http proxies
+
+**Pre-requisites**:
+- Make sure one of these packages installed, available for use
+  - `npm install http-proxy-agent https-proxy-agent --global`
+  - `npm install socks-proxy-agent --global`
+
 > [!NOTE]
 > Not all the extensions are enabled by default for use. Needed extensions can be enabled either by configuration file or using `--options.extensions` CLI argument.
 > When the extensions are customized and configured to load from the home directory, their third-party packages might not get loaded. Because of which, the below warning can be observed.
