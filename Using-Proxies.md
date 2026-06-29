@@ -19,10 +19,10 @@ The proxy agent packages are not bundled with graphman. Install the one matching
 
 ```bash
 # For HTTP or HTTPS proxies
-npm install http-proxy-agent https-proxy-agent
+npm install http-proxy-agent https-proxy-agent --global
 
 # For SOCKS4/5 proxies
-npm install socks-proxy-agent
+npm install socks-proxy-agent --global
 ```
 
 ## Configuration
