@@ -20,6 +20,7 @@
 * [Global Options](./Global-Options)
 * [Graphman Configuration Bundles](./Graphman-configuration-bundles)
 * [Extensions](./Extensions)
+* [Using Proxies](./Using-Proxies)
 * [Policy as Code](./Policy-as-Code)
 * [Dealing with Secrets in the Gateway Configuration](./Dealing-with-secrets-in-the-gateway-configuration)
 * [Using Graphman in Postman](./Using-Graphman-in-Postman)
