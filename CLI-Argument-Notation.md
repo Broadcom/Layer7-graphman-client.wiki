@@ -43,7 +43,7 @@ results in
 }
 ```
 
-Typical uses are `--options.<name>`, `--variables.<name>`, `--filter.<section>.<field>`, `--options.mappings.<entity-type>.action` and `--queryArgs.<position>.<arg-name>`.
+Typical uses are `--options.<name>`, `--variables.<name>`, `--filter.<section>.<field>`, `--options.mappings.<entity-type>.action` and `--queryArgs.<position>.<arg-name>`, `--gateways.<profile>.<field>` and `--credentials.<name>.<field>`.
 
 ## Arrays Using `+`
 

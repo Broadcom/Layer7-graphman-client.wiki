@@ -41,7 +41,7 @@ graphman export --queries <query> <query> ... [--queryArgs.<position>.<arg-name>
 | `bundleDefaultAction` | `NEW_OR_UPDATE` | Default mapping action for entities |
 | `excludeDependencies` | `false` | Exclude dependency entities |
 | `excludeGoids` | `false` | Exclude GOIDs from entities |
-| `includePolicyRevisions` | `false` | Include policy revision history |
+| `includePolicyRevisions` | `false` | Include policy revision history (never included for the policy dependencies) |
 
 ### Additional Options
 
@@ -60,6 +60,7 @@ graphman export --queries <query> <query> ... [--queryArgs.<position>.<arg-name>
 - The client attempts to generate queries dynamically if they don't exist
 - Only queries (not mutations) are valid for export operations
 - `--using` is deprecated in favor of `--query`. When both are specified, `--query` wins
+- The query name of a standard query may carry modes and fields, `<query>[:<modes>[:<fields>]]` (e.g., `policies:summary`, `policies:full,revisions:-folderPath`). The `revisions` mode includes the policy revisions and, from the schema v11.2.2, selects them inline, e.g., `policies:revisions[0;-1]` (`0` for the active, `-1` for the latest revision). See [Command Reference](Command-Reference.md#query-suffix-modes-and-fields-since-2023). _@since 2.0.23_
 - `--queries` combines two or more queries into one composite query. Colliding argument names are renamed automatically by appending the 1-based position of the query (e.g., `$name` and `$name2`), see [Composite Queries](Composite-Queries.md)
 
 ### Summary

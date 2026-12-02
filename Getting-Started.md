@@ -110,6 +110,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 > [!NOTE]
 > In order to protect the gateways from the accidental mutations, by default, mutation based queries are disallowed. You must enable them by setting the _allowMutations_ field of the gateway profile to _true_.
 > It is recommended to set this value to false in the profile, and override it from the CLI arguments (`--gateways.<profile>.allowMutations`).
+> Likewise, the credentials can be overridden from the CLI arguments (`--credentials.<name>.<field>`) to avoid storing the secrets in the configuration file, _@since 2.0.23_.
 > 
 
 > [!NOTE]

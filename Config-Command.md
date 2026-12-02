@@ -217,6 +217,18 @@ The `credentials` section defines reusable authentication profiles that can be r
 
 *Required unless using mTLS authentication with `keyFilename` and `certFilename`
 
+##### Overriding credentials from the command line _@since 2.0.23_
+
+Use `--credentials.<name>.<field> <value>` to override a configured credential for the run, in the same way as `--gateways.<name>.<field>` and `--options.<name>`. This lets you keep the secrets out of the _graphman.configuration_ file.
+
+```bash
+graphman export --gateway dev --credentials.default.username admin --credentials.default.password "$GW_PASSWORD" --output dev.json
+```
+
+- the override is merged field by field into the loaded configuration, so only the specified fields are replaced
+- the credential is created for the run when it is not configured
+- the override is never written back to the configuration file
+
 #### Gateways Section
 
 The `gateways` section defines gateway connection profiles. You can define multiple gateway profiles and reference them using the `--gateway` parameter.

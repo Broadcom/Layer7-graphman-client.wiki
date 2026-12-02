@@ -250,6 +250,27 @@ graphman.sh export --gateway <source-gateway> --query policy --variables.name he
 > using the additional parameter
 >> `--variables.includeAllDependencies`
 
+#### Query suffix: modes and fields _@since 2.0.23_
+The suffix of a standard query takes the form `<query>[:<modes>[:<fields>]]`.
+- `<modes>` are comma separated, and the supported ones are
+  - `summary`, only the summary fields
+  - `all`, all the fields (default)
+  - `dependencies`, include the policy dependencies
+  - `full`, same as `dependencies`, along with the policy revisions when `--options.includePolicyRevisions` is _true_
+  - `revisions`, include the policy revisions. From the schema **v11.2.2**, the revisions can be selected inline using `revisions[<ordinal>;<ordinal>...]`, where `0` is the active and `-1` is the latest revision
+  - `none`, no fields except the ones specified in `<fields>`
+- `<fields>` are comma separated field names to be included (`+name` or `name`) or excluded (`-name`)
+
+```
+graphman.sh export --gateway <source-gateway> --query policies:summary
+graphman.sh export --gateway <source-gateway> --query policies:full,revisions:-folderPath
+graphman.sh export --gateway <source-gateway> --query "policies:revisions[0;-1]"
+```
+
+> [!NOTE]
+> Policy revisions are never included for the policy dependencies. Selecting revisions inline with a schema older than v11.2.2 fails with an error.
+> Use `graphman.sh describe --query policies:revisions[0;-1]` to preview the generated query.
+
 > [!NOTE]
 > Sometimes, complex query execution might get aborted due to the limits imposed for protection.
 > Please adjust the allowed query max depth and complexity using the gateway's system properties.
