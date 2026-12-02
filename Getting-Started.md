@@ -70,7 +70,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
     "credentials": {
         "default": {
             "username": "admin",
-            "password": "7layer",
+            "password": "<gateway-admin-password>",
             "keyFilename": null,
             "certFilename": null,
             "keyPassphrase": null
@@ -82,7 +82,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
             "address": "https://localhost:8443/graphman",
             "credential": "default",
             "rejectUnauthorized": true,
-            "passphrase": "7layer",
+            "passphrase": "<gateway-passphrase>",
             "allowMutations": false
         }
     },
@@ -106,6 +106,8 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 ```
 > [!NOTE]
 > mTLS based authentication takes the precedence over the password-based authentication.
+>
+> There is no default password. Replace the placeholders with your own values. Avoid storing plain-text secrets: use `encoded:` values (see the `config` command), or pass them at run time with `--credentials.<name>.password` _@since 2.0.23_.
 
 > [!NOTE]
 > In order to protect the gateways from the accidental mutations, by default, mutation based queries are disallowed. You must enable them by setting the _allowMutations_ field of the gateway profile to _true_.

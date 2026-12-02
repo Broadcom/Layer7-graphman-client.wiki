@@ -138,7 +138,7 @@ This will:
   "credentials": {
     "default": {
       "username": "admin",
-      "password": "7layer",
+      "password": "<gateway-admin-password>",
       "keyFilename": null,
       "certFilename": null,
       "keyPassphrase": null
@@ -149,7 +149,7 @@ This will:
       "address": "https://localhost:8443/graphman",
       "credential": "default",
       "rejectUnauthorized": true,
-      "passphrase": "7layer",
+      "passphrase": "<gateway-passphrase>",
       "allowMutations": false
     }
   },
@@ -182,11 +182,11 @@ This will:
     "default": {
       "address": "https://localhost:8443/graphman",
       "username": "admin",
-      "password": "7layer",
+      "password": "<gateway-admin-password>",
       "rejectUnauthorized": false,
       "keyFilename": null,
       "certFilename": null,
-      "passphrase": "7layer",
+      "passphrase": "<gateway-passphrase>",
       "allowMutations": false
     }
   },
@@ -216,6 +216,8 @@ The `credentials` section defines reusable authentication profiles that can be r
 | `keyPassphrase` | string | No | Passphrase to decrypt the client key file if it's encrypted |
 
 *Required unless using mTLS authentication with `keyFilename` and `certFilename`
+
+> There is no default password. Replace the placeholders with your own values. Avoid storing plain-text secrets: use `encoded:` values (see the `config` command), or pass them at run time with `--credentials.<name>.password` _@since 2.0.23_.
 
 ##### Overriding credentials from the command line _@since 2.0.23_
 
