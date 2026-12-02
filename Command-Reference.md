@@ -127,10 +127,10 @@ git push
 graphman export --gateway prod --output all.json
 
 # Export specific service
-graphman export --using serviceByName --variables.name "MyService" --gateway prod --output service.json
+graphman export --query serviceByName --variables.name "MyService" --gateway prod --output service.json
 
 # Export with filter
-graphman export --using services --filter.services.folderPath.eq /APIs --gateway prod --output apis.json
+graphman export --query services --filter.services.folderPath.eq /APIs --gateway prod --output apis.json
 ```
 
 ### Import Examples
@@ -143,7 +143,26 @@ graphman import --input bundle.json --gateway prod
 graphman import --input bundle.json --gateway prod --options.bundleDefaultAction NEW_OR_UPDATE
 
 # Delete entities
-graphman import --using delete-bundle --input bundle.json --gateway dev --options.forceDelete true
+graphman import --query delete-bundle --input bundle.json --gateway dev --options.forceDelete true
+
+# Standard mutation - create/update a folder without a bundle file
+graphman import --query setFolders --variables.folders.+.path /MyFolder --gateway dev
+
+# Standard mutation - delete a folder by path
+graphman import --query deleteFolders --variables.folders.+.path /MyFolder --gateway dev
+
+# Import a bundle from the standard input
+graphman export --query all --gateway dev --options.logSink stderr | graphman import --input - --gateway prod
+```
+
+### Piping Examples
+
+```bash
+# Export, slice and import without intermediate files
+graphman export --query all --gateway dev --options.logSink stderr \n  | graphman slice --input - --sections services policies --options.logSink stderr \n  | graphman import --input - --gateway prod
+
+# Combine a file with the piped bundle
+graphman export --query all --gateway dev --options.logSink stderr | graphman combine --inputs base.json - --output combined.json
 ```
 
 ### Bundle Manipulation
@@ -164,18 +183,21 @@ graphman implode --input exploded/ --output bundle.json
 
 
 
+> [!NOTE]
+> `--using` is deprecated and replaced with `--query` for the `export` and `import` commands. 
+
 ## Using export command
 
 The Graphman export command lets you create a bundle for specific entities based on a query targetting those
 entities. The **queries** folder contains a number of sample queries that can be used for this purpose. The query
-to use is provided to the command using the `--using` argument. Here are some examples and how to use them.
+to use is provided to the command using the `--query` argument. Here are some examples and how to use them.
 
 ### all
 
 This query lets you package the entire configuration of a gateway. No input parameters are needed for this
 one:
 ```
-graphman.sh export --gateway <source-gateway> --using all --output mybundle.json
+graphman.sh export --gateway <source-gateway> --query all --output mybundle.json
 ```
 - specify `--options.policyCodeFormat <format>` to choose one of the supported policy code formats (`xml|json|yaml|code`) for export
 - specify `--options.keyFormat <format>` to choose one of the supported key formats (`p12|pem`) for export
@@ -186,7 +208,7 @@ graphman.sh export --gateway <source-gateway> --using all --output mybundle.json
 ### all:summary
 This query lets you know the summary of the entire gateway configuration. One of the main use of this is to quickly identify what is missing or modified. FYI, **diff** operation uses this query.
 ```
-graphman.sh export --gateway <source-gateway> --using all:summary --output mybundle.json
+graphman.sh export --gateway <source-gateway> --query all:summary --output mybundle.json
 ```
 
 ### folder
@@ -195,7 +217,7 @@ This sample query packages a combination of all policies and services
 
 To export all policies and services from a folder _/hello/world_ and all its sub-folders:
 ```
-graphman.sh export --gateway <source-gateway> --using folder --variables.folderPath /hello/world --output hello-world.json
+graphman.sh export --gateway <source-gateway> --query folder --variables.folderPath /hello/world --output hello-world.json
 ```
 
 ### service
@@ -204,19 +226,19 @@ resolution path defined for this service.
 
 To export a service with the _/hello-world_ resolution path:
 ```
-graphman.sh export --gateway <source-gateway> --using service --variables.resolutionPath /hello-world --output hello-world.json
+graphman.sh export --gateway <source-gateway> --query service --variables.resolutionPath /hello-world --output hello-world.json
 ```
 
 ### encass
 This query lets you package a particular encapsulated assertion from the source gateway. To export an encapsulated assertion with the _hello-world_ name:
 ```
-graphman.sh export --gateway <source-gateway> --using encass --variables.name hello-world --output hello-world.json
+graphman.sh export --gateway <source-gateway> --query encass --variables.name hello-world --output hello-world.json
 ```
 
 ### policy
 This query lets you package a particular policy from the source gateway. To export a policy with the _hello-world_ name:
 ```
-graphman.sh export --gateway <source-gateway> --using policy --variables.name hello-world --output hello-world.json
+graphman.sh export --gateway <source-gateway> --query policy --variables.name hello-world --output hello-world.json
 ```
 
 > [!TIP]
@@ -237,7 +259,7 @@ graphman.sh export --gateway <source-gateway> --using policy --variables.name he
 Every field level method defined in the schema can be used for querying the gateway configuration.
 For example, you can export a policy by guid as the schema defines `policyByGuid` field method.
 ```
-graphman.sh export --gateway <source-gateway> --using policyByGuid --variables.guid <guid>
+graphman.sh export --gateway <source-gateway> --query policyByGuid --variables.guid <guid>
 ```
 
 Please refer to the **describe** command how to discover the available queries.
@@ -280,8 +302,8 @@ For example, let's create a customized query to export all the internal services
   }
   ```
 - Now, try using it at **export** command
-  - `graphman.sh export --using internal-services`
-  - `graphman.sh export --using internal-services --variables.includeSoap`
+  - `graphman.sh export --query internal-services`
+  - `graphman.sh export --query internal-services --variables.includeSoap`
 - When you want to specify all the fields, there's an alternative way of describing the fields for simplicity. You just need to specify the GraphQL entity type name so that it will be expanded to the fields.
   - internal-services.gql
   ```
@@ -327,6 +349,24 @@ Use --query argument with a specific query name to get to know more about it
 graphman.sh describe --query serviceByResolversAndRevision
 ```
 
+The listing also includes the available in-built mutations (e.g., `setFolders`, `updateFolders`, `deleteFolders`) that can be used with the import command. See [Standard Mutations](Standard-Mutations.md).
+
+Use --query argument with a suffix (`name:suffix`) to preview the query generated for the variation, for example the summary variation
+```
+graphman.sh describe --query all:summary
+```
+
+_@since 2.0.23_ Use --queries argument to preview the composite query built by combining two or more queries (or mutations)
+```
+graphman.sh describe --queries clusterProperties sysinfo
+graphman.sh describe --queries setFolders deleteKeys
+```
+When the combined queries declare the same argument name, the later ones are renamed by appending their position (e.g., `$name`, `$name2`). Use --queryArgs to choose the names yourself.
+```
+graphman.sh describe --queries policyByName secretByName --queryArgs.2.name secretName
+```
+See [Composite Queries](Composite-Queries.md).
+
 ## Using import command
 Use this command to import a specified gateway configuration bundle to a target gateway.
 
@@ -341,11 +381,26 @@ It is recommended to install/delete bundles using the standard bundle operations
 Standard mutation operations cover all the supported entity types and take care of their mutations in their order of dependency. 
 Of course, the default mutation-based query is **install-bundle**.
 ```
-graphman.sh import --gateway <target-gateway> --using install-bundle --input hello-world.json
+graphman.sh import --gateway <target-gateway> --query install-bundle --input hello-world.json
 ```
 ```
-graphman.sh import --gateway <target-gateway> --using delete-bundle --input hello-world.json
+graphman.sh import --gateway <target-gateway> --query delete-bundle --input hello-world.json
 ```
+
+_@since 2.0.23_ Any in-built plural mutation (`set<Entities>`, `update<Entities>`, `delete<Entities>`, e.g., `setFolders`, `deleteKeys`) can be used with --query directly. The input payload can be constructed from the CLI arguments using --variables (see [CLI Argument Notation](CLI-Argument-Notation.md)), in which case --input is not required. Use `+` to append an item to an array.
+```
+graphman.sh import --gateway <target-gateway> --query setFolders --variables.folders.+.path /MyFolder
+```
+```
+graphman.sh import --gateway <target-gateway> --query deleteFolders --variables.folders.+.ref.path /MyFolder
+```
+See [Standard Mutations](Standard-Mutations.md) for the details. Use the --queries argument to combine two or more mutations into a single composite mutation (see [Composite Queries](Composite-Queries.md)).
+
+_@since 2.0.23_ Use `-` as the --input to read the bundle from the standard input.
+```
+cat hello-world.json | graphman.sh import --gateway <target-gateway> --input -
+```
+See [Piping and Standard Input](Piping-and-Standard-Input.md).
 
 By default, mutation action is NEW_OR_UPDATE. You can override this using _--bundleDefaultAction_ option.
 ```
@@ -362,7 +417,7 @@ graphman.sh import --gateway <target-gateway> --input hello-world.json --options
 
 You can override mutation actions if exists using _--mappings_ option. For example, delete a bundle excluding the keys and trustedCerts.
 ```
-graphman.sh import --gateway <target-gateway> --using delete-bundle --input hello-world.json --options.mappings.action DELETE --options.mappings.keys.action IGNORE --options.mappings.trustedCerts.action IGNORE
+graphman.sh import --gateway <target-gateway> --query delete-bundle --input hello-world.json --options.mappings.action DELETE --options.mappings.keys.action IGNORE --options.mappings.trustedCerts.action IGNORE
 ```
 
 In case if you are interested to migrate policies and services along with their revisions, try importing the bundle with the revisions with the `migratePolicyRevisions` option.
@@ -523,6 +578,7 @@ You can combine two configuration bundles using the combine command:
 ```
 graphman.sh combine --inputs bundle1.json bundle2.json --output full.json
 ```
+_@since 2.0.23_ Use `-` in place of one of the file names to read that bundle from the standard input.
 
 ## Using slice command
 You can slice the existing bundle by specifying one or more sections of it.
@@ -530,6 +586,8 @@ You can slice the existing bundle by specifying one or more sections of it.
 graphman.sh slice --input some-bundle.json  --sections services policies --output sliced-bundle.json
 ```
 Because of the `--sections` argument, only the services and policies will be sliced as a result bundle.
+
+_@since 2.0.23_ Use `--input -` to read the bundle from the standard input.
 
 ## Using renew command
 Renews the specified bundle using the gateway. This operation is useful when
@@ -551,3 +609,10 @@ target gateway.
 ```
 graphman.sh revise --input some-bundle.json --output revised-bundle.json
 ```
+
+## Piping the commands
+_@since 2.0.23_ Commands that consume a bundle (import, slice, combine, renew, revise, explode, mappings, validate, diff) can read it from the standard input using `-`, and commands that produce a bundle write it to the standard output when `--output` is not specified. This lets you chain the commands without intermediate files.
+```
+graphman.sh export --gateway <source-gateway> --query all --options.logSink stderr | graphman.sh slice --input - --sections services policies --options.logSink stderr | graphman.sh import --gateway <target-gateway> --input -
+```
+Use `--options.logSink stderr` (or `--options.log nolog`) so that the log messages do not get mixed with the bundle flowing through the pipe. The standard input can be read only once per command. See [Piping and Standard Input](Piping-and-Standard-Input.md) for the details.

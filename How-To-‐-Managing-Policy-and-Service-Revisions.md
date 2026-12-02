@@ -54,7 +54,7 @@ Revisions are versioned snapshots of policies and services. Each time you modify
 ```bash
 graphman export \
   --gateway source \
-  --using all \
+  --query all \
   --variables.includePolicyRevisions true \
   --output bundle-with-revisions.json
 ```
@@ -96,7 +96,7 @@ graphman import \
 ```bash
 graphman import \
   --gateway target \
-  --using set-policy-revisions \
+  --query set-policy-revisions \
   --input bundle-with-services-and-policies.json \
   --options.comment "Activating v1.23 changes"
   --options.activate true

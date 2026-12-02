@@ -8,6 +8,7 @@ The `validate` command validates bundled entities, focusing primarily on policy 
 
 ```bash
 graphman validate --input <input-file>
+  [--options.logSink <stdout|stderr>]
 ```
 
 ## Parameters
@@ -16,7 +17,13 @@ graphman validate --input <input-file>
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file to validate |
+| `--input` | Input bundle file to validate. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
+
+### Optional Parameters
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `--options.logSink` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output | `stdout` |
 
 ## Behavior
 
@@ -71,6 +78,14 @@ info:   validating MyPolicy: error(s)
 warn:     $.policy.code - MyPolicy - Missing required property: assertionId
 warn:     $.policy.code - MyPolicy - Invalid assertion type: UnknownAssertion
 info:   validating AnotherPolicy: ok
+```
+
+### Validate from Standard Input
+
+_@since 2.0.23_ Use `-` to read the bundle from the standard input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
+```bash
+graphman export --query policies --gateway dev --options.logSink stderr | graphman validate --input -
 ```
 
 ### Validate After Export

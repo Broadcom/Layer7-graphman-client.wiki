@@ -10,6 +10,7 @@ The `slice` command extracts specific sections (entity types) from a Gateway con
 graphman slice --input <input-file> [--sections <section> <section>...]
   [--output <output-file>]
   [--filter.<section>.<field-name> [<matching-criteria>] <field-value>]
+  [--options.logSink <stdout|stderr>]
 ```
 
 ## Parameters
@@ -18,7 +19,7 @@ graphman slice --input <input-file> [--sections <section> <section>...]
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file to slice |
+| `--input` | Input bundle file to slice. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
 
 ### Optional Parameters
 
@@ -27,6 +28,7 @@ graphman slice --input <input-file> [--sections <section> <section>...]
 | `--sections` | One or more section names to include/exclude | None (empty bundle) |
 | `--output` | Output file for the sliced bundle | Standard output (console) |
 | `--filter.<section>.<field>` | Filter entities within sections | None |
+| `--options.logSink` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output | `stdout` |
 
 ## Section Specification
 
@@ -134,6 +136,15 @@ graphman slice --input bundle.json --sections services \
   --output prod-enabled-services.json
 ```
 
+
+### Read from Standard Input
+
+_@since 2.0.23_ Use `-` as the input to read the bundle from the standard input. Direct the log messages to `stderr` so that they do not get mixed with the bundle. See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
+```bash
+graphman export --query all --gateway dev --options.logSink stderr \n  | graphman slice --input - --sections services policies --output services-policies.json
+```
+
 ## Use Cases
 
 ### 1. Selective Deployment
@@ -233,7 +244,7 @@ Extract specific services and all their dependencies:
 
 ```bash
 # First, export with dependencies
-graphman export --using services --variables.name "MyService" \
+graphman export --query services --variables.name "MyService" \
   --options.excludeDependencies false --gateway prod --output with-deps.json
 
 # Then slice to remove unwanted sections

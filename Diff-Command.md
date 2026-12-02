@@ -31,8 +31,8 @@ graphman diff --input-report <input-report-file>
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `--input-source` | Source bundle file or gateway (prefix with `@`) | Required |
-| `--input-target` | Target bundle file or gateway (prefix with `@`) | Required |
+| `--input-source` | Source bundle file or gateway (prefix with `@`). _@since 2.0.23_ Use `-` to read the bundle from the standard input | Required |
+| `--input-target` | Target bundle file or gateway (prefix with `@`). _@since 2.0.23_ Use `-` to read the bundle from the standard input | Required |
 | `--input-mappings` | _@since 2.0.9_ File with GOID/GUID mappings between environments | None |
 | `--output` | Output file for difference bundle | Standard output |
 | `--output-report` | Detailed difference report file | `<output>.diff-report.json` |
@@ -54,6 +54,7 @@ graphman diff --input-report <input-report-file>
 | `includeDeletes` | `false` | Include entities that exist in target but not source |
 | `useNoDefMappings` | `false` | Use no-definition mappings for deletions |
 | `renewEntities` | `false` | Fetch full entity details from gateways |
+| `logSink` | `stdout` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output |
 
 ## Gateway Specification
 
@@ -93,6 +94,8 @@ When comparing, three files are generated:
 2. **Difference Report**: Detailed analysis with field-level differences
 3. **ID Mappings**: GOID/GUID mappings between environments
 
+The report and id-mappings file names are derived from `--output` when it ends with `.json` (e.g., `diff.json` gives `diff.diff-report.json` and `diff.id-mappings.json`), unless they are specified explicitly using `--output-report` and `--output-id-mappings`. When `--output` is omitted, the difference bundle is written to the console. The command usage states that the report and id-mappings results also fall back to the console when their respective files are not specified; to keep the console clean when piping the difference bundle to another command, specify them as files using `--output-report` and `--output-id-mappings`. _@since 2.0.23_
+
 ## Examples
 
 ### Compare Two Bundles
@@ -109,6 +112,14 @@ Compare two live Gateway environments:
 
 ```bash
 graphman diff --input-source @dev --input-target @prod --output dev-to-prod.json
+```
+
+### Compare Standard Input with a Gateway
+
+_@since 2.0.23_ Use `-` to read the source or target bundle from the standard input. Only one of `--input-source` and `--input-target` can be read from the standard input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
+```bash
+graphman export --query all --gateway dev --options.logSink stderr \n  | graphman diff --input-source - --input-target @prod \n      --output diff.json --output-report diff.diff-report.json --output-id-mappings diff.id-mappings.json
 ```
 
 ### Compare Bundle to Gateway
@@ -373,6 +384,9 @@ This ensures:
 - Complete entity details in the diff bundle
 - Accurate field-level comparisons
 - Full policy code and configurations
+
+> [!NOTE]
+> _@since 2.0.23_ The entities categorized under inserts (and the deletes) are no longer dropped from the renewed diff when `renewEntities` is enabled.
 
 ### Custom Mappings
 

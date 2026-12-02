@@ -299,5 +299,5 @@ module.exports = {
 Pass configuration via command line:
 
 ```bash
-graphman export --using all --extensionConfig.enableFeatureX true
+graphman export --query all --extensionConfig.enableFeatureX true
 ```

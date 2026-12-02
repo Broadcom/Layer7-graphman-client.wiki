@@ -16,13 +16,16 @@ graphman mappings --input <input-file>
   [--options.<name> <value>]
 ```
 
+> [!NOTE]
+> `--input -` reads the bundle from the standard input (_@since 2.0.23_). See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
 ## Parameters
 
 ### Required Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file |
+| `--input` | Input bundle file. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
 
 ### Optional Parameters
 
@@ -34,6 +37,7 @@ graphman mappings --input <input-file>
 | `--mappings.level` | Global mapping level (0, 1, or 2) | None |
 | `--mappings.<type>.level` | Mapping level for specific entity type | None |
 | `--options.bundleDefaultAction` | Bundle-level default action | None |
+| `--options.logSink` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output | `stdout` |
 
 ## Mapping Actions
 
@@ -159,7 +163,7 @@ Prepare bundle for entity deletion:
 graphman mappings --input obsolete-entities.json --output delete-bundle.json \
   --mappings.action DELETE
 
-graphman import --using delete-bundle --input delete-bundle.json --gateway dev
+graphman import --query delete-bundle --input delete-bundle.json --gateway dev
 ```
 
 ### 3. Selective Import
@@ -360,7 +364,7 @@ graphman mappings --input obsolete.json --output delete-bundle.json \
   --mappings.action DELETE
 
 # Delete from gateway
-graphman import --using delete-bundle --input delete-bundle.json --gateway dev \
+graphman import --query delete-bundle --input delete-bundle.json --gateway dev \
   --options.forceDelete true
 ```
 
@@ -408,7 +412,7 @@ If entities behave unexpectedly during import:
 ### DELETE Action Not Working
 
 If deletion fails:
-- Use `delete-bundle` mutation: `--using delete-bundle`
+- Use `delete-bundle` mutation: `--query delete-bundle` (`--using` is deprecated)
 - Add `--options.forceDelete true` if dependencies exist
 - Verify entities exist in target Gateway
 - Check Gateway permissions

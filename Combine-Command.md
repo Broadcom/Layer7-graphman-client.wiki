@@ -8,6 +8,7 @@ The `combine` command merges two or more Gateway configuration bundles into a si
 
 ```bash
 graphman combine --inputs <input-file> <input-file> ... [--output <output-file>]
+  [--options.logSink <stdout|stderr>]
 ```
 
 ## Parameters
@@ -16,13 +17,14 @@ graphman combine --inputs <input-file> <input-file> ... [--output <output-file>]
 
 | Parameter | Description |
 |-----------|-------------|
-| `--inputs` | Two or more input bundle files to combine. At least two bundles are required. |
+| `--inputs` | Two or more input bundle files to combine. At least two bundles are required. _@since 2.0.23_ Use `-` in place of one of the file names to read that bundle from the standard input. |
 
 ### Optional Parameters
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `--output` | Specify the output file to save the combined bundle | Standard output (console) |
+| `--options.logSink` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output | `stdout` |
 
 ## Behavior
 
@@ -64,6 +66,14 @@ In this example:
 - Entities unique to `base.json` are included
 - Entities unique to `dev.json` are included
 - Entities from `prod.json` override any matching entities from `base.json` or `dev.json`
+
+### Read a Bundle from Standard Input
+
+_@since 2.0.23_ Use `-` in place of one of the file names. The standard input can be consumed only once, so `-` can be specified for at most one input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
+```bash
+graphman export --query all --gateway dev --options.logSink stderr \n  | graphman combine --inputs base.json - --output combined.json
+```
 
 ### Output to Console
 

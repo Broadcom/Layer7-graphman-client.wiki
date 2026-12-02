@@ -22,7 +22,7 @@ graphman revise --input <input-file>
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file to revise |
+| `--input` | Input bundle file to revise. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
 
 ### Optional Parameters
 
@@ -37,6 +37,7 @@ graphman revise --input <input-file>
 |--------|---------|-------------|
 | `normalize` | `false` | Normalize/sanitize bundle for import |
 | `excludeGoids` | `false` | Remove GOIDs from entities (requires normalize) |
+| `logSink` | `stdout` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output |
 
 ## Behavior
 
@@ -84,6 +85,14 @@ Prepare portable bundle without GOIDs:
 graphman revise --input bundle.json --output portable.json \
   --options.normalize true \
   --options.excludeGoids true
+```
+
+### Revise from Standard Input
+
+_@since 2.0.23_ Use `-` to read the bundle from the standard input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
+```bash
+graphman export --query all --gateway old-gw --options.logSink stderr \n  | graphman revise --input - --options.normalize true --options.logSink stderr \n  | graphman import --input - --gateway new-gw
 ```
 
 ### Revise to Console

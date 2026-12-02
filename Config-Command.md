@@ -88,7 +88,8 @@ info: configuration
     }
   },
   "options": {
-    "log": "info"
+    "log": "info",
+    "logSink": "stdout"
   }
 }
 ```
@@ -154,6 +155,7 @@ This will:
   },
   "options": {
     "log": "info",
+    "logSink": "stdout",
     "schema": null,
     "excludeDeprecatedFields": true,
     "policyCodeFormat": "xml",
@@ -163,7 +165,9 @@ This will:
       "pre-request",
       "post-export",
       "pre-import",
-      "post-revise"
+      "post-revise",
+      "post-renew",
+      "http-proxy"
     ]
   }
 }
@@ -231,7 +235,8 @@ The `options` section defines global configuration settings for the Graphman cli
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `log` | string | No | Log level: `error`, `warn`, `info`, or `fine`. Default: `info` |
+| `log` | string | No | Log level: `nolog`, `warn`, `info`, `fine`, or `debug`. Default: `info` |
+| `logSink` | string | No | _@since 2.0.23_ Destination of the log messages: `stdout` or `stderr`. Use `stderr` when piping the command output to another command. Default: `stdout` |
 | `schema` | string | No | GraphQL schema version to use (e.g., `v11.2.0`). Default: latest supported version |
 | `excludeDeprecatedFields` | boolean | No | Whether to exclude deprecated fields from queries. Default: `true` |
 | `policyCodeFormat` | string | No | Format for policy code: `xml` or `json`. Default: `xml` |
@@ -316,7 +321,7 @@ graphman config
 graphman version
 
 # Test gateway connectivity
-graphman export --gateway default --using all:summary --output test.json
+graphman export --gateway default --query all:summary --output test.json
 ```
 
 ## Environment Variable
@@ -541,7 +546,7 @@ graphman config
 graphman version
 
 # Step 5: Test connectivity
-graphman export --gateway dev --using all:summary --output test.json
+graphman export --gateway dev --query all:summary --output test.json
 
 echo "Setup complete!"
 ```

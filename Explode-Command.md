@@ -11,13 +11,16 @@ graphman explode --input <input-file> --output <output-dir>
   [--options.<name> <value>,...]
 ```
 
+> [!NOTE]
+> `--input -` reads the bundle from the standard input (_@since 2.0.23_). See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
 ## Parameters
 
 ### Required Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file containing Gateway configuration |
+| `--input` | Input bundle file containing Gateway configuration. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
 | `--output` | Output directory where files will be created |
 
 ### Optional Parameters
@@ -25,6 +28,7 @@ graphman explode --input <input-file> --output <output-dir>
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `--options.level` | Level of explosion (0, 1, or 2) | `0` |
+| `--options.logSink` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output | `stdout` |
 
 ## Explosion Levels
 
@@ -206,7 +210,7 @@ rm temp.json
 Extract policies for development:
 
 ```bash
-graphman export --using policies --gateway dev --output policies.json
+graphman export --query policies --gateway dev --output policies.json
 graphman explode --input policies.json --output policy-dev/ --options.level 2
 # Develop policies in policy-dev/
 ```

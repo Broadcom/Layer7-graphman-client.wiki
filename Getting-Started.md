@@ -89,6 +89,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 
     "options": {
         "log": "info",
+        "logSink": "stdout",
         "schema": null,
         "excludeDeprecatedFields": true,
         "policyCodeFormat": "xml",
@@ -118,7 +119,7 @@ You may add one or more gateway profiles (under _gateways_ section) to it and re
 
 To bundle the entire configuration of the gateway, run the following command:
 ```
-graphman export --gateway <source-gateway> --using all --output source-bundle.json
+graphman export --gateway <source-gateway> --query all --output source-bundle.json
 ```
 
 You can apply this configuration bundle as-is to the target gateway.
@@ -127,6 +128,12 @@ graphman import --gateway <target-gateway> --input source-bundle.json
 ```
 
 Congratulations, you just packaged all the configuration from the source gateway, and applied it to the target gateway.
+
+_@since 2.0.23_ Commands can also be chained using the pipes. Use `-` as the input to read the bundle from the standard input, and direct the log messages to the standard error so that they do not get mixed with the bundle.
+```
+graphman export --gateway <source-gateway> --query all --options.logSink stderr | graphman import --gateway <target-gateway> --input -
+```
+See [Piping and Standard Input](Piping-and-Standard-Input.md) for more details. To create, update or delete the entities without a bundle file, see [Standard Mutations](Standard-Mutations.md).
 
 Run it with no arguments will reveal the supported operations. You can get more information about every operation by specifying the _--help_ parameter.
 ```

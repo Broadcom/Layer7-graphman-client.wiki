@@ -216,7 +216,7 @@ No additional CLI flags are needed. Proxy routing is applied automatically based
 
 ```bash
 # Export using the gateway that has a proxy configured
-graphman export --using all --gateway internal-gw --output ./bundle.json
+graphman export --query all --gateway internal-gw --output ./bundle.json
 
 # Diff two gateways, each potentially behind different proxies
 graphman diff --gateway source-gateway --targetGateway target-gateway --output ./diff.json

@@ -12,13 +12,16 @@ graphman renew --input <input-file> --gateway <name> [--sections <section>...]
   [--options.<name> <value>,...]
 ```
 
+> [!NOTE]
+> `--input -` reads the bundle from the standard input (_@since 2.0.23_). See [Piping and Standard Input](Piping-and-Standard-Input.md).
+
 ## Parameters
 
 ### Required Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| `--input` | Input bundle file to renew |
+| `--input` | Input bundle file to renew. _@since 2.0.23_ Use `-` to read the bundle from the standard input |
 | `--gateway` | Gateway profile name to fetch entity details from |
 
 ### Optional Parameters
@@ -35,7 +38,8 @@ graphman renew --input <input-file> --gateway <name> [--sections <section>...]
 |--------|---------|-------------|
 | `useGoids` | `false` | Use GOIDs to identify entities instead of names |
 | `includePolicyRevisions` | `false` | Include policy revision history |
-| `includeMultipartFields` | `false` | Include server module file details |
+| `includeMultipartFields` | `false` | Include multipart fields (`filePartName`) so that server module files are fully exported. The file parts are written next to the `--output` file |
+| `logSink` | `stdout` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output |
 
 ## Behavior
 
@@ -63,6 +67,10 @@ With `useGoids: true`, entities are identified by their **GOID** (Gateway Object
 - Specify specific sections to renew only those entity types
 - Use `-section` prefix to exclude specific sections
 - Unspecified sections are copied without renewal
+
+### Summary
+
+After the bundle is renewed, a summary of the operation is printed using the log sink (`[info]` level): operation name, start and end time, duration, total entities, and the per-section entity counts. It is hidden with `--options.log warn` or `nolog`, and is sent to the standard error with `--options.logSink stderr`. _@since 2.0.23_
 
 ## Examples
 
@@ -115,6 +123,14 @@ graphman renew --input bundle.json --gateway dev \
   --output renewed.json
 ```
 
+### Renew from Standard Input
+
+_@since 2.0.23_
+
+```bash
+graphman export --query all:summary --gateway prod --options.logSink stderr \n  | graphman renew --input - --gateway prod --output full-details.json
+```
+
 ### Exclude Specific Sections
 
 Renew all except cluster properties:
@@ -142,7 +158,7 @@ Fetch full details for a partial export:
 
 ```bash
 # Export summary
-graphman export --using all:summary --gateway prod --output summary.json
+graphman export --query all:summary --gateway prod --output summary.json
 
 # Renew to get full details
 graphman renew --input summary.json --gateway prod --output full-details.json
@@ -162,7 +178,7 @@ graphman renew --input dev-entities.json --gateway prod --output prod-entities.j
 Get complete policy history:
 
 ```bash
-graphman export --using policies --gateway prod --output policies.json
+graphman export --query policies --gateway prod --output policies.json
 
 graphman renew --input policies.json --gateway prod \
   --options.includePolicyRevisions true \
@@ -369,7 +385,7 @@ grep "error" renew-log.txt
 ```bash
 #!/bin/bash
 # Export policies
-graphman export --using policies --gateway prod --output policies.json
+graphman export --query policies --gateway prod --output policies.json
 
 # Renew with revisions
 graphman renew --input policies.json --gateway prod \
@@ -391,7 +407,7 @@ If renewal fails for specific entities:
 jq '.services[].name' bundle.json
 
 # Verify entities exist in Gateway
-graphman export --using services --gateway dev --output check.json
+graphman export --query services --gateway dev --output check.json
 ```
 
 ### Partial Renewal Success
