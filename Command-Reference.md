@@ -159,7 +159,9 @@ graphman export --query all --gateway dev --options.logSink stderr | graphman im
 
 ```bash
 # Export, slice and import without intermediate files
-graphman export --query all --gateway dev --options.logSink stderr \n  | graphman slice --input - --sections services policies --options.logSink stderr \n  | graphman import --input - --gateway prod
+graphman export --query all --gateway dev --options.logSink stderr \
+  | graphman slice --input - --sections services policies --options.logSink stderr \
+  | graphman import --input - --gateway prod
 
 # Combine a file with the piped bundle
 graphman export --query all --gateway dev --options.logSink stderr | graphman combine --inputs base.json - --output combined.json

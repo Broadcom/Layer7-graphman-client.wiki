@@ -62,6 +62,7 @@ graphman import --queries <mutation> <mutation> ... [--queryArgs.<position>.<arg
 | `overrideReplaceRoleAssignees` | None | When specified, overrides the `replaceRoleAssignees` flag over the role entities |
 | `overrideReplaceUserGroupMemberships` | None | When specified, overrides the `replaceMemberships` flag over the user/group entities |
 | `migratePolicyRevisions` | None | Migrate the policies and services along with their revisions |
+| `useRefGoids` | `false` | _@since 2.0.23_ Identify the entities by GOIDs (instead of the natural keys) in the `delete*` mutations, when the bundle is used as the input |
 | `deleteEmptyParentFolders` | None | Delete empty parent folders automatically |
 | `logSink` | `stdout` | Directs the log messages to `stdout` or `stderr`. Use `stderr` (or `--options.log nolog`) when piping the output to another command. _@since 2.0.23_ |
 

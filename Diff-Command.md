@@ -11,6 +11,8 @@ The `diff` command identifies differences between two Gateway configurations (bu
 ```bash
 graphman diff --input-source <input-file-or-gateway> --input-target <input-file-or-gateway>
   [--input-mappings <input-mappings-file>]
+  [--input-ignore-filters <ignore-filters-file>]
+  [--ignore-filter.<section>.<field-name> <matching-criteria> <field-value>,...]
   [--output <output-file>]
   [--output-report <output-report-file>]
   [--output-id-mappings <output-id-mappings-file>]
@@ -34,6 +36,8 @@ graphman diff --input-report <input-report-file>
 | `--input-source` | Source bundle file or gateway (prefix with `@`). _@since 2.0.23_ Use `-` to read the bundle from the standard input | Required |
 | `--input-target` | Target bundle file or gateway (prefix with `@`). _@since 2.0.23_ Use `-` to read the bundle from the standard input | Required |
 | `--input-mappings` | _@since 2.0.9_ File with GOID/GUID mappings between environments | None |
+| `--input-ignore-filters` | _@since 2.0.23_ File with the filters to ignore the matching entities, see [Ignoring Entities](#ignoring-entities) | None |
+| `--ignore-filter.<section>.<field-name>` | _@since 2.0.23_ Same as `--input-ignore-filters`, but specified at the command line as `[<matching-criteria>] <field-value>`; combined with the file filters | None |
 | `--output` | Output file for difference bundle | Standard output |
 | `--output-report` | Detailed difference report file | `<output>.diff-report.json` |
 | `--output-id-mappings` | GOID/GUID mappings file | `<output>.id-mappings.json` |
@@ -54,6 +58,8 @@ graphman diff --input-report <input-report-file>
 | `includeDeletes` | `false` | Include entities that exist in target but not source |
 | `useNoDefMappings` | `false` | Use no-definition mappings for deletions |
 | `renewEntities` | `false` | Fetch full entity details from gateways |
+| `scope` | `auto` | _@since 2.0.23_ `auto`: when the source is a bundle and the target is a gateway, retrieve only the entity types present in the source bundle; `full`: always retrieve the entire gateway summary |
+| `deleteScope` | `source` | _@since 2.0.23_ `source`: report deletes only for the entity types present in the source bundle (or any type when the source is a gateway); `all`: report deletes for every entity type found in the target |
 | `logSink` | `stdout` | _@since 2.0.23_ Sink for the log messages, `stdout` or `stderr`. Use `stderr` when piping the output |
 
 ## Gateway Specification
@@ -85,6 +91,31 @@ The diff operation categorizes entities into three groups:
 2. Matched entities are compared using checksums
 3. If checksums differ, detailed field-by-field comparison is performed
 4. GOID/GUID mappings are tracked for cross-environment references
+5. _@since 2.0.23_ Include and encapsulated assertion references found in the policy code/json of the inserts and updates are resolved by name against the target, to capture the GUID mappings even when the referenced entities are not part of the bundle
+
+### Ignoring Entities
+
+_@since 2.0.23_ Use ignore filters to leave out the matching entities from the comparison. Specify them in a file (`--input-ignore-filters`) or at the command line (`--ignore-filter.<section>.<field-name>`), or both.
+
+```json
+{
+  "clusterProperties": [{"name": ["regex", "^cluster\\."]}, {"name": "some.prop"}],
+  "services": {"name": ["eq%", "test-"]}
+}
+```
+
+```bash
+graphman diff --input-source @dev --input-target @prod --ignore-filter.services.name eq% test- --output diff.json
+```
+
+- top-level keys are section (plural) names; a section holds a filter or an array of filters
+- fields within a filter are chained by AND-logic, filters within a section by OR-logic
+- supported matching criteria are the same as the [export `--filter`](Export-Command.md#filtering) options
+- an entity is ignored when the source or the matching target entity satisfies a filter
+- ignored entities are left out of the difference bundle, listed under `ignored` in the difference report, and still contribute to the GOID/GUID mappings
+
+> [!NOTE]
+> Gateway inputs carry only summary fields, so filter on identity/summary fields such as `name`.
 
 ### Output Files
 
@@ -119,7 +150,9 @@ graphman diff --input-source @dev --input-target @prod --output dev-to-prod.json
 _@since 2.0.23_ Use `-` to read the source or target bundle from the standard input. Only one of `--input-source` and `--input-target` can be read from the standard input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
 
 ```bash
-graphman export --query all --gateway dev --options.logSink stderr \n  | graphman diff --input-source - --input-target @prod \n      --output diff.json --output-report diff.diff-report.json --output-id-mappings diff.id-mappings.json
+graphman export --query all --gateway dev --options.logSink stderr \
+  | graphman diff --input-source - --input-target @prod \
+      --output diff.json --output-report diff.diff-report.json --output-id-mappings diff.id-mappings.json
 ```
 
 ### Compare Bundle to Gateway

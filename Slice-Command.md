@@ -142,7 +142,8 @@ graphman slice --input bundle.json --sections services \
 _@since 2.0.23_ Use `-` as the input to read the bundle from the standard input. Direct the log messages to `stderr` so that they do not get mixed with the bundle. See [Piping and Standard Input](Piping-and-Standard-Input.md).
 
 ```bash
-graphman export --query all --gateway dev --options.logSink stderr \n  | graphman slice --input - --sections services policies --output services-policies.json
+graphman export --query all --gateway dev --options.logSink stderr \
+  | graphman slice --input - --sections services policies --output services-policies.json
 ```
 
 ## Use Cases

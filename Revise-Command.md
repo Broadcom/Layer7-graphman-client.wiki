@@ -92,7 +92,9 @@ graphman revise --input bundle.json --output portable.json \
 _@since 2.0.23_ Use `-` to read the bundle from the standard input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
 
 ```bash
-graphman export --query all --gateway old-gw --options.logSink stderr \n  | graphman revise --input - --options.normalize true --options.logSink stderr \n  | graphman import --input - --gateway new-gw
+graphman export --query all --gateway old-gw --options.logSink stderr \
+  | graphman revise --input - --options.normalize true --options.logSink stderr \
+  | graphman import --input - --gateway new-gw
 ```
 
 ### Revise to Console

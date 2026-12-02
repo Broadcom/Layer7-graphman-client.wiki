@@ -128,7 +128,8 @@ graphman renew --input bundle.json --gateway dev \
 _@since 2.0.23_
 
 ```bash
-graphman export --query all:summary --gateway prod --options.logSink stderr \n  | graphman renew --input - --gateway prod --output full-details.json
+graphman export --query all:summary --gateway prod --options.logSink stderr \
+  | graphman renew --input - --gateway prod --output full-details.json
 ```
 
 ### Exclude Specific Sections

@@ -72,7 +72,8 @@ In this example:
 _@since 2.0.23_ Use `-` in place of one of the file names. The standard input can be consumed only once, so `-` can be specified for at most one input. See [Piping and Standard Input](Piping-and-Standard-Input.md).
 
 ```bash
-graphman export --query all --gateway dev --options.logSink stderr \n  | graphman combine --inputs base.json - --output combined.json
+graphman export --query all --gateway dev --options.logSink stderr \
+  | graphman combine --inputs base.json - --output combined.json
 ```
 
 ### Output to Console
