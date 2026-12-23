@@ -10,14 +10,19 @@ It is recommended to start using the latest GraphQL types in favour of extensibi
 | _policyFragments_        | use **_policies_** instead                                         | v11.1.1                            |
 | _globalPolicies_         | use **_policies_** instead                                         | v11.1.1                            |
 | _backgroundTaskPolicies_ | use **_policies_** instead                                         | v11.1.1                            |
-| _fips_                   | use **_federatedIdps_** instead; **_identityProviders_** from v11.2.2 | v11.1.1                         |
-| _fipUsers_               | use **_federatedUsers_** instead; **_identityUsers_** from v11.2.2    | v11.1.1                         |
-| _fipGroups_              | use **_federatedGroups_** instead; **_identityGroups_** from v11.2.2  | v11.1.1                         |
-| _ldaps_                  | use **_ldapIdps_** instead; **_identityProviders_** from v11.2.2      | v11.1.1                         |
+| _fips_                   | use **_identityProviders_** instead                                | v11.1.1                            |
+| _fipUsers_               | use **_identityUsers_** instead                                    | v11.1.1                            |
+| _fipGroups_              | use **_identityGroups_** instead                                   | v11.1.1                            |
+| _ldaps_                  | use **_identityProviders_** instead                                | v11.1.1                            |
 | _internalSchemas_        | use **_globalResources_** instead                                  | v11.2.1                            |
 | _internalDtds_           | use **_globalResources_** instead                                  | v11.2.1                            |
 | _schemas_                | use **_globalResources_** instead                                  | v11.2.2                            |
 | _dtds_                   | use **_globalResources_** instead                                  | v11.2.2                            |
+| _administrativeUserAccountProperties_ | use **_globalConfigs_** instead                       | v11.2.2                            |
+| _defaultHttpProxyConfigurations_      | use **_globalConfigs_** instead                       | v11.2.2                            |
+| _serviceResolutionConfigs_            | use **_globalConfigs_** instead                       | v11.2.2                            |
+| _policyBackedIdps_       | use **_identityProviders_** instead                                | v11.2.2                            |
+| _simpleLdapIdps_         | use **_identityProviders_** instead                                | v11.2.2                            |
 | _federatedIdps_          | use **_identityProviders_** instead                                | v11.2.2                            |
 | _ldapIdps_               | use **_identityProviders_** instead                                | v11.2.2                            |
 | _internalIdps_           | use **_identityProviders_** instead                                | v11.2.2                            |
@@ -26,11 +31,11 @@ It is recommended to start using the latest GraphQL types in favour of extensibi
 | _federatedGroups_        | use **_identityGroups_** instead                                   | v11.2.2                            |
 | _internalGroups_         | use **_identityGroups_** instead                                   | v11.2.2                            |
 
-From v11.2.2, the identity entity types in bundles are replaced by the provider-type agnostic _identityProviders_, _identityUsers_ and _identityGroups_.
-v11.1.1 is the earliest Gateway schema checked; types listed as v11.1.1 may have been deprecated in an earlier release.
+
 
 > [!NOTE]
 > Bundles with the deprecated entity types can be revised using the **revise** operation.
 > 
 > Previous support for LDAP-based IDP configurations is partial, hence it is recommended to re-export them again.
->
+> From v11.2.2, the identity entity types in bundles are replaced by the provider-type agnostic _identityProviders_, _identityUsers_ and _identityGroups_.
+
